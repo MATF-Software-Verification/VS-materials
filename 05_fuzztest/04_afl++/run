@@ -44,4 +44,7 @@ if [ "$run_system_config" = "1" ]; then
     sudo "$workdir"/AFLplusplus/afl-system-config
 fi
 
+export AFL_SKIP_CPUFREQ=1
+export AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1
+
 exec "$workdir"/AFLplusplus/afl-fuzz -i in -o out -- ./xmllint_cov @@
