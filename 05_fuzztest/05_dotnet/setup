@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT="${1:-XmlFuzzTests}"
+
+command -v dotnet >/dev/null 2>&1 || {
+  echo "Install the .NET SDK first."
+  exit 1
+}
+
+dotnet new xunit -n "$PROJECT"
+cd "$PROJECT"
+dotnet add package FsCheck.Xunit
+
+cat > XmlFuzzTests.cs <<'CS'
+using System.IO;
+using System.Xml;
+using FsCheck.Xunit;
+using Xunit;
+
+public class XmlFuzzTests
+{
+    [Property]
+    public Property Parser_handles_arbitrary_strings(string input)
+    {
+        bool handledAsExpected;
+
+        try
+        {
+            using var reader = XmlReader.Create(new StringReader(input));
+            while (reader.Read()) { }
+
+            handledAsExpected = true;
+        }
+        catch (XmlException)
+        {
+            // Malformed XML is expected input.
+            handledAsExpected = true;
+        }
+
+        return handledAsExpected.ToProperty();
+    }
+}
+CS
+
+dotnet test
+
