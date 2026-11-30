@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -z "${JAVA_HOME:-}" ]]; then
+  java_path="$(command -v java)" || {
+    echo "Error: java is not on PATH." >&2
+    exit 1
+  }
+
+  # Resolve symlinks (works on Linux with GNU readlink).
+  java_path="$(readlink -f "$java_path")"
+  export JAVA_HOME="$(dirname "$(dirname "$java_path")")"
+fi
+
+export PATH="$JAVA_HOME/bin:$PATH"
+export JAZZER_FUZZ=1
+exec mvn test

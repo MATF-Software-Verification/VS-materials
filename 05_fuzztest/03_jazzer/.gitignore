@@ -1,5 +1,7 @@
 .classpath
 .project
+.cifuzz-corpus/
+target/
 
 ### Java
 # Compiled class file
