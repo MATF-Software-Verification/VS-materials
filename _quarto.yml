@@ -4,9 +4,9 @@ project:
 lang: sr-Latn
 
 book:
-  title: "Verifikacija softvera - Vežbe"
+  title: "Alati za verifikaciju softvera"
   author: "Ivan Ristović"
-  date: "2026"
+  date: "2026-12-01"
   chapters:
     - index.qmd
 

@@ -7,7 +7,7 @@ Komanda `javap -p -v` prikazuje sve metode, polja i opis bajtkodova (u `Code` se
 
 Daljinsko debagovanje se povezuje na JVM putem JDWP protokola na zadatom portu.
 
-### Primer
+#### Primer
 
 Klasa `Hello` u fajlu `Hello.java` se može prevesti u bajtkod pomoću `javac`. Zatim se može otvoriti pomoću `javap`:
 

@@ -4,7 +4,7 @@
 
 QtCreator kao razvojno okruženje pruža mogućnost pisanja jediničnih testova. To je moguće učiniti pisanjem projekta tipa `Qt Unit Test` na više načina, u zavisnosti od toga kako želimo da organizujemo stvarni i test projekat.
 
-### Uključivanjem biblioteke {#sec-ukljuux10divanjem-biblioteke}
+#### Uključivanjem biblioteke {#sec-ukljuux10divanjem-biblioteke}
 
 Prvi način kako možemo kreirati test projekat koji testira već postojeći projekat je tako što kreiramo novi projekat tipa `Qt Unit Test`:
 
