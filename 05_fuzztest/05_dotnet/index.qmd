@@ -1,0 +1,72 @@
+## .NET ekosistem
+
+### `IFuzzer` interfejs .NET okruženja za izvršavanje
+
+Da bismo dodali novi fuzz target u .NET Runtime projekat, potrebno je da kreiramo klasu koja implementira [`IFuzzer` interfejs](https://github.com/dotnet/runtime/blob/main/src/libraries/Fuzzing/DotnetFuzzing/IFuzzer.cs).
+
+Interfejs definiše tri člana:
+
+- `TargetAssemblies` – dodatni assemblies koji sadrže kod koji želimo da testiramo.
+- `TargetCoreLibPrefixes` – namespace ili tipovi iz `System.Private.CoreLib` koje treba instrumentirati.
+- `FuzzTarget` – metoda koja se izvršava za svaki generisani ulaz.
+
+Implementacije postojećih fuzz target-a nalaze se u direktorijumu [`Fuzzers`](https://github.com/dotnet/runtime/tree/main/src/libraries/Fuzzing/DotnetFuzzing/Fuzzers).
+
+```cs
+{{< include ./05_dotnet/ExampleDotnetRuntimeFuzzer.cs >}}
+```
+
+### FsCheck
+
+_FsCheck_ je biblioteka za .NET koja omogućava testiranje zasnovano na svojstvima (property-based testing). Umesto pisanja pojedinačnih test primera, definišemo svojstva (`Property`) koja uvek treba da važe. _FsCheck_ automatski generiše veliki broj ulaznih vrednosti i proverava da li definisana svojstva važe za njih.
+
+Kada svojstvo ne važi, _FsCheck_ pokušava da pojednostavi ulazne podatke (shrinking) kako bi pronašao manji i razumljiviji primer koji izaziva grešku.
+
+#### Atributi za definisanje svojstava
+
+Atribut `[Property]` označava metodu kao test zasnovan na svojstvima.
+
+Atribut `[Properties]` definiše podrazumevana podešavanja za sve testove u okviru jedne klase.
+
+Najvažnije opcije za konfiguraciju su:
+
+- `MaxTest`: Maksimalan broj uspešno izvršenih test primera.
+- `StartSize` i `EndSize`: Kontrolišu veličinu generisanih ulaznih podataka.
+- `Verbose`: Prikazuje dodatne informacije tokom testiranja.
+- `Parallelism`: Kontroliše paralelno izvršavanje testova.
+- `Replay`: Omogućava ponavljanje prethodnog testiranja pomoću sačuvanog slučajnog semena (random seed).
+ 
+Pojedinačni atribut `[Property]` može da definiše drugačija podešavanja od onih postavljenih na nivou klase.
+
+#### Tipovi generisanih parametara
+
+_FsCheck_ automatski generiše vrednosti na osnovu tipova parametara test metode.
+
+Takođe pruža posebne tipove za generisanje ograničenih vrednosti:
+
+- `NonZeroInt`: Generiše cele brojeve različite od nule.
+- `PositiveInt`: Generiše pozitivne cele brojeve.
+- `NegativeInt`: Generiše negativne cele brojeve.
+
+Ovi tipovi su korisni kada testirane metode zahtevaju ulazne vrednosti koje zadovoljavaju određene uslove.
+
+#### Prilagođeni generatori
+
+Ponekad podrazumevani generatori nisu dovoljni. Na primer, prilikom testiranja XML parsera potrebno je generisati ispravne XML dokumente.
+
+_FsCheck_ omogućava definisanje prilagođenih generatora pomoću tipova `Gen<T>` i `Arbitrary<T>`.
+
+- `Gen<T>` opisuje način generisanja vrednosti određenog tipa.
+- `Arbitrary<T>` objedinjuje generator i strategiju za pojednostavljivanje generisanih vrednosti.
+- `Gen.Choose()` generiše vrednosti iz zadatog opsega.
+- `Gen.ArrayOf()` generiše nizove.
+- `Gen.Elements()` bira vrednosti iz kolekcije.
+- `ToArbitrary()` konvertuje generator u Arbitrary<T>.
+
+Prilagođeni generatori mogu se registrovati za pojedinačne testove pomoću svojstva Arbitrary atributa `[Property]`.
+
+#### Implementacija u C# jeziku
+
+```cs
+{{< include ./05_dotnet/XmlFuzzTests/FuzzTests.cs >}}
+```

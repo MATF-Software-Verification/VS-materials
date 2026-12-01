@@ -1,4 +1,23 @@
-# LLVM libFuzzer {#sec-primer-rada-libfuzzer-a}
+## LLVM libFuzzer {#sec-primer-rada-libfuzzer-a}
+
+LLVM [_libFuzzer_](https://llvm.org/docs/LibFuzzer.html) je alat za automatsko testiranje softvera pomoću tehnike fuzz testiranja. Njegov cilj je pronalaženje grešaka, neočekivanog ponašanja i bezbednosnih propusta u programima.
+
+LibFuzzer koristi heuristike na osnovu pokrivenosti koda. To znači da generiše i menja ulazne podatke kako bi istražio što veći broj različitih putanja kroz program.
+
+Svojstva:
+- Generiše različite ulazne podatke.
+- Prosleđuje ih funkciji koja se testira.
+- Prati koje delove koda program izvršava.
+- Zadržava ulaze koji otkrivaju nove putanje izvršavanja.
+- Prijavljuje greške, poput pada programa ili nedozvoljenog pristupa memoriji.
+
+Prednosti:
+- Integrisan je sa LLVM/Clang ekosistemom.
+- Podržava `AddressSanitizer` i `UndefinedBehaviorSanitizer`.
+- Omogućava kontinuirano i automatizovano testiranje.
+- Posebno je koristan za testiranje parsera, biblioteka i obrade ulaznih podataka.
+
+### Primer
 
 Primer `fuzz_me.cpp` prevodimo korišćenjem *clang*-a:
 

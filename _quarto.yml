@@ -30,13 +30,9 @@ book:
         - "03_unittest/index.qmd"
         - "04_mocktest/index.qmd"
 
-    # - part: "Testiranje jedinica koda metodom crne kutije"
-    #   chapters:
-    #     - "05_fuzztest/index.qmd"
-    #     - "05_fuzztest/01_libFuzzer/index.qmd"
-    #     - "05_fuzztest/02_tmux_fuzz/index.qmd"
-    #     - "05_fuzztest/03_jazzer/index.qmd"
-    #     - "05_fuzztest/04_afl++/index.qmd"
+    - part: "Testiranje jedinica koda metodom crne kutije"
+      chapters:
+        - "05_fuzztest/index.qmd"
 
     # - part: "Profajliranje instrumentacijom"
     #   chapters:

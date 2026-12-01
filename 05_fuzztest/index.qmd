@@ -75,22 +75,22 @@ Za svaku prijavu treba sačuvati ulaz koji je izazvao grešku, komandu kojom je 
 
 Fuzzeri, kao *libFuzzer*, koji koriste pokrivenost kôda za generisanje testova, oslanjaju se na korpus prethodno datih ulaza. Korpus treba da bude odmerena kolekcija validnih i nevalidnih ulaznih podataka. Fuzzer nasumičnim mutacijama generiše nove testove iz trenutnog korpusa. Ako mutacija aktivira izvršavanje prethodno nepokrivene putanje u kôdu koji se testira, tada se mutacija čuva kao nov test u korpusu i služi za buduće varijacije.
 
-*LibFuzzer* može da radi bez inicijalnog test primera, ali će biti manje efikasan ako biblioteka koja se testira prihvata kompleksne i strukturirane ulaze. Korpus može da posluži i za proveru da li svi ranije pronađeni testovi i dalje rade bez problema kada se propuste kroz kôd.
+Fuzzeri mogu da rade bez inicijalnog test primera, ali će biti manje efikasni ako biblioteka koja se testira prihvata kompleksne i strukturirane ulaze. Korpus može da posluži i za proveru da li svi ranije pronađeni testovi i dalje rade bez problema kada se propuste kroz kôd.
 
-Ako imamo veliki korpus, bilo da je dobijen fuzz testiranjem ili drugačije, možemo ga smanjiti upotrebom opcije `-merge=1` tako da zadržimo pokrivenost.
+Ako imamo veliki korpus, bilo da je dobijen fuzz testiranjem ili drugačije, možemo ga smanjiti tako da zadržimo pokrivenost. Na primer, za _libFuzzer_:
 
 ``` bash
 $ mkdir NEW_CORPUS_DIR  # Store minimized corpus here.
 $ ./my_fuzzer -merge=1 NEW_CORPUS_DIR FULL_CORPUS_DIR
 ```
 
-Ista opcija se može koristiti da se doda još testova u postojeći korpus. Samo oni testovi koji povećavaju pokrivenost će biti dodati u prvi navedeni korpus.
+Ista opcija se može koristiti da se doda još testova u postojeći korpus. Samo oni testovi koji povećavaju pokrivenost će biti dodati u prvi navedeni korpus. Na primer, za _libFuzzer_:
 
 ``` bash
 $ ./my_fuzzer -merge=1 CURRENT_CORPUS_DIR NEW_POTENTIALLY_INTERESTING_INPUTS_DIR
 ```
 
-Da bi se pokrenuo fuzzer sa korpusom testova, prvo treba kreirati direktorijum sa inicijalnim test primerima i potom ga pokrenuti:
+Da bi se pokrenuo fuzzer sa korpusom testova, prvo treba kreirati direktorijum sa inicijalnim test primerima i potom ga pokrenuti. Na primer, za _libFuzzer_:
 
 ``` bash
 $ mkdir CORPUS_DIR
@@ -101,3 +101,10 @@ $ ./my_fuzzer CORPUS_DIR  # -max_len=1000 -jobs=20 ...
 Novi testovi biće dodavani u direktorijum korpusa.
 
 Podrazumevano ponašanje je da fuzzer nastavlja da radi beskonačno ili dok ne pronađe grešku. Svaki pad ili greška koju detektuje sanitizer biće prijavljeni, fuzzer zaustavljen, a test primer koji je prouzrokovao grešku biće sačuvan u datoteku (obično, `crash-<sha1>`, `leak-<sha1>` ili `timeout-<sha1>`).
+
+{{< include ./01_libFuzzer/index.qmd >}}
+{{< include ./02_tmux_fuzz/index.qmd >}}
+{{< include ./03_jazzer/index.qmd >}}
+{{< include ./04_afl++/index.qmd >}}
+{{< include ./05_dotnet/index.qmd >}}
+
