@@ -31,7 +31,7 @@ ls -lah /
 | `/usr` | Većina korisničkih programa, biblioteka, dokumentacije i drugih instaliranih fajlova. |
 | `/var` | Podaci koji se menjaju tokom rada sistema, poput logova, keša i redova za štampanje. |
 
-## `/proc`: procesi i informacije o sistemu
+### `/proc`: procesi i informacije o sistemu
 
 `/proc` nije običan direktorijum sa trajno sačuvanim fajlovima. To je virtuelni sistem fajlova koji kernel prikazuje kao fajlove i direktorijume. Sadržaj se uglavnom generiše pri čitanju, pa prikazana veličina fajla ne mora da odgovara količini podataka sačuvanih na disku.
 
@@ -74,7 +74,7 @@ pgrep -a firefox
 
 Neki fajlovi u `/proc` mogu da se menjaju upisivanjem, ali takve promene utiču na ponašanje kernela. Upisivanje u te fajlove zahteva poznavanje njihove namene.
 
-## `/dev`: uređaji i specijalni fajlovi
+### `/dev`: uređaji i specijalni fajlovi
 
 U `/dev` se nalaze specijalni fajlovi koje programi koriste za pristup uređajima ili određenim sistemskim funkcijama. To nisu uobičajeni fajlovi čiji se sadržaj jednostavno čita sa diska. Dostupni uređaji i nazivi zavise od računara.
 
@@ -98,7 +98,7 @@ head -c 16 /dev/urandom | od -An -tx1
 
 Pisanje u pogrešan uređaj pod `/dev` može da uništi podatke. Pre rada sa diskovima potrebno je proveriti uređaj i komandu.
 
-## `/tmp`: privremeni fajlovi
+### `/tmp`: privremeni fajlovi
 
 `/tmp` služi za fajlove koji su programima potrebni privremeno. Sadržaj može biti obrisan pri ponovnom pokretanju ili automatskim čišćenjem. Zbog toga `/tmp` nije prikladno mesto za jedinu kopiju važnih podataka.
 
