@@ -165,7 +165,7 @@ Ostali znakovi prikazuju dozvole vlasnika, grupe i ostalih korisnika.
 
 ```bash
 ls -lah /                         # detaljan pregled korena
-find / -maxdepth 1 -type d 2>/dev/null  # direktorijumi neposredno ispod /
+find /tmp -maxdepth 1 -type d     # direktorijumi neposredno ispod /tmp
 df -h                             # priključeni sistemi fajlova i zauzeće
 mount                             # priključeni sistemi fajlova
 stat /tmp                         # detalji o putanji
