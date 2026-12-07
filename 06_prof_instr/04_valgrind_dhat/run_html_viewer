@@ -1,0 +1,3 @@
+#!/bin/bash
+
+chromium /usr/lib/valgrind/dh_view.html
