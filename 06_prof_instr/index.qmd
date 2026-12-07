@@ -1,29 +1,42 @@
-# Profajliranje instrumentacijom {#sec-profajliranje-instrumentacijom}
+# Osnovni principi profajliranja instrumentacijom {#sec-profajliranje-instrumentacijom}
 
-*Profajliranje* je vrsta dinamičke analize programa (program se analizira tokom izvršavanja) koja se sprovodi kako bi se izmerila, npr. količina memorije koju program zauzima, vreme koje program provodi u određenim funkcijama, iskorišćenost keša itd. Programi koji vrše profajliranje se zovu *profajleri*. Na ovom kursu će biti reči o popularnim profajlerima, njihovim prednostima i manama, uz primere upotrebe.
+Profajliranje vođeno instrumentacijom je vrsta dinamiǩe analize programa koja koristi dodatni kod (instrumentaciju) ubačen u program kako bi se prikupili podaci o njegovom izvršavanju.
 
-Profajliranje bi trebalo da nam da jasnu informaciju o tome da li imamo značajna uska grla u kodu. Ako primetimo da neka funkcija uzima 60% vremena izvršavanja, onda je ona glavni kandidat za optimizaciju. Ako nijedna funkcija ne troši više od nekoliko procenata vremena, treba proveriti druge pristupe poboljšanja performansi aplikacije: brži hardver, bolju arhitekturu, bolju paralelizaciju ili promenu algoritma.
+Kod profilisanja vođenog instrumentacijom prikupljaju se sledeći podaci:
 
-Profajleri mogu obezbediti informaciju o tome koliko je vremena potrošeno u svakoj funkciji i u pozivima drugih funkcija, pa i koliko je potrošeno u svakoj liniji koda. Te informacije se, za neke alate kao što su Cachegrind i Callgrind koji generišu sličan izlaz, mogu prikazati kroz alate koje Valgrind pruža ili kroz specijalizovane alate kao što je *KCachegrind*. Pored Valgrind alata, ovo poglavlje uvodi `gprof` i LLVM XRay. Clang sanitizeri su obrađeni u poglavlju @sec-clang-sanitizeri, pošto pripadaju Clang/LLVM toku prevođenja i izvršavanja.
+- Vreme izvršavanja – koliko vremena program ili funkcija troši.
+- Broj poziva funkcija – koliko puta je neka funkcija pozvana.
+- Redosled pozivanja – kojim redosledom se funkcije izvršavaju.
+- Potrošnja memorije – koliko memorije program koristi.
+- Broj izvršenih instrukcija – koliko se instrukcija izvršava u određenim delovima programa.
+- Grane izvršavanja – koji uslovi i putevi kroz program se najčešće izvršavaju.
+
+Kako funkcioniše:
+
+- U program se ubacuje instrumentacioni kod.
+- Tokom izvršavanja prikupljaju se podaci, kao što su vreme izvršavanja funkcija i broj njihovih poziva.
+- Prikupljeni podaci se analiziraju kako bi se otkrili delovi programa koji troše najviše resursa.
+- Na osnovu rezultata optimizuje se kod.
+
+Prednosti:
+
+- Omogućava precizno praćenje izvršavanja programa.
+- Pomaže u pronalaženju uskih grla (bottlenecks).
+- Olakšava optimizaciju performansi.
+
+Nedostaci:
+
+- Instrumentacija može značajno usporiti izvršavanje programa.
+- Zahteva dodatne resurse za prikupljanje podataka.
+
 
 ## Izbor instrumentacionog alata {#sec-izbor-instrumentacionog-alata}
 
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Alat           Koristiti kada                                                                                                                    Glavno ograničenje
-  -------------- --------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------
-  Memcheck       Treba pronaći neispravne pristupe memoriji, curenje memorije ili upotrebu neinicijalizovanih vrednosti bez posebnog prevođenja.   Izvršavanje je znatno sporije; rezultat zavisi od putanja koje su zaista izvršene.
+Neki od najpopularnijih profajlera:
 
-  Massif         Treba razumeti rast memorije kroz vreme i mesto najveće potrošnje hipa.                                                           Ne objašnjava svaku alokaciju detaljno kao alat usmeren na obrasce alokacije.
+- [Valgrind](https://valgrind.org/) – sastoji se od više alata za profilisanje i analizu različitih aspekata izvršavanja programa, kao što su korišćenje memorije, keš memorija i pozivi funkcija.
+- [gprof](https://sourceware.org/binutils/docs/gprof/) – meri vreme izvršavanja funkcija i broj njihovih poziva u C/C++ programima.
+- [Visual Studio Profiler](https://learn.microsoft.com/en-us/visualstudio/profiling/) – prati vreme izvršavanja, potrošnju memorije i performanse aplikacija razvijenih u Visual Studio okruženju.
+- [Java Flight Recorder (JFR)](https://www.oracle.com/java/technologies/jdk-mission-control.html) – prikuplja podatke o izvršavanju Java aplikacija, uključujući korišćenje procesora, memorije, niti i događaje JVM-a.
+- [LLVM XRay](https://llvm.org/docs/XRay.html) – LLVM alat za dinamičko profilisanje koji instrumentacijom funkcija beleži njihov ulazak i izlazak, trajanje izvršavanja i redosled pozivanja. Omogućava detaljnu analizu ponašanja programa uz relativno mali uticaj na njegove performanse.
 
-  DHAT           Treba analizirati životni vek, broj pristupa i korisnost alokacija.                                                               Izveštaj može biti obiman i zahteva reprezentativan ulaz.
-
-  Cachegrind     Treba porediti broj instrukcija, promašaje keša i uticaj lokalnosti podataka.                                                     Model keša je simulacija i ne zamenjuje merenje na stvarnom hardveru.
-
-  Callgrind      Treba razumeti graf poziva i inkluzivnu cenu funkcija.                                                                            Instrumentacija menja vreme izvršavanja, pa rezultat čitati kao relativni profil.
-
-  Helgrind/DRD   Treba pronaći trke za podacima, pogrešnu upotrebu muteksa ili problematičan redosled zaključavanja.                               Prijave treba proveriti u odnosu na stvarnu sinhronizacionu nameru programa.
-
-  `gprof`        Treba jednostavan profil za mali C/C++ program preveden sa podrškom za `gprof`.                                                   Zahteva posebno prevođenje i slabije pokriva moderne, višedretvene i kratkotrajne programe.
-
-  LLVM XRay      Treba instrumentacija funkcija u Clang/LLVM toku rada uz kontrolu nad time šta se prati.                                          Zahteva odgovarajuće prevođenje i pripremu izlaza za analizu.
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

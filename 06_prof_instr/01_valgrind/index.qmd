@@ -1,4 +1,4 @@
-# Valgrind {#sec-valgrind}
+# Valgrind platforma za dinamičku analizu {#sec-valgrind}
 
 [Valgrind](https://valgrind.org/) je platforma za pravljenje alata za dinamičku analizu mašinskog koda, snimljenog ili kao objektni modul (nepovezan) ili kao izvršivi program (povezan). Postoje Valgrind alati koji mogu automatski da detektuju probleme sa memorijom i procesima.
 

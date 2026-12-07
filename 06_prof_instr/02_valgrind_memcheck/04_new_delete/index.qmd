@@ -1,4 +1,4 @@
-# Nekorektno oslobađanje memorije {#sec-nekorektno-oslobaux111anje-memorije}
+## Primer: Nekorektno oslobađanje memorije {#sec-nekorektno-oslobaux111anje-memorije}
 
 U primeru `04_new_delete.cpp` se ne upotrebljavaju odgovaraju ́ce funkcije za oslobadanje dinamiˇcki alocirane memorije. Pokrenimo Memcheck:
 

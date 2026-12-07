@@ -1,4 +1,4 @@
-# Korišćenje nedefinisanih vrednosti {#sec-koriux161ux107enje-nedefinisanih-vrednosti}
+## Primer: Korišćenje nedefinisanih vrednosti {#sec-koriux161ux107enje-nedefinisanih-vrednosti}
 
 Program `01_uninitialized.c` koristi nedefinisanu promenljivu `x`. Prevedimo kod i pokrenimo `memcheck`:
 

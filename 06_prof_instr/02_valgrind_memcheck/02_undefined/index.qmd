@@ -1,4 +1,4 @@
-# Prosleđivanje sistemskim pozivima neinicijalizovane ili neadresirane vrednosti {#sec-prosleux111ivanje-sistemskim-pozivima-neinicijalizovane-ili-neadresirane-vrednosti}
+## Primer: Prosleđivanje sistemskim pozivima neinicijalizovane ili neadresirane vrednosti {#sec-prosleux111ivanje-sistemskim-pozivima-neinicijalizovane-ili-neadresirane-vrednosti}
 
 Memcheck prati sve parametre sistemskih poziva. Proverava svaki pojedinačno, bez obzira da li je inicijalizovan ili ne. Ukoliko sistemski poziv treba da čita iz prosleđenog bafera, Memcheck proverava da li je ceo bafer adresiran i inicijalizovan. Ako sistemski poziv treba da piše u memoriju, proverava se da li je adresirana. Posle sistemskog poziva Memcheck ažurira svoje informacije o praćenju stanja memorije tako da one precizno opisuju promene koje su nastale izvršavanjem sistemskog poziva.
 

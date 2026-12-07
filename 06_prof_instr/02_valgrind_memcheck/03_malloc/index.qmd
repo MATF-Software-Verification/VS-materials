@@ -1,4 +1,4 @@
-# Nedopušteno oslobadanje memorije {#sec-nedopuux161teno-oslobadanje-memorije}
+## Primer: Nedopušteno oslobadanje memorije {#sec-nedopuux161teno-oslobadanje-memorije}
 
 Memcheck prati svaku alokaciju memorije pozivom funkcija kao što su `malloc` i `calloc`, ali i alokacije uzrokovane konstrukcijom objekata (`new`). Iz tog razloga tačno zna da li je argument funkcije `free`, odnosno `delete`, ispravan ili ne. U sledećem programu isti blok dinamički alocirane memorije se oslobada dva puta. Memcheck prijavljuje tu grešku a potom detektuje i drugu grešku prilikom pokušaja oslobadanje bloka memorije sa adrese koja nije na hipu.
 

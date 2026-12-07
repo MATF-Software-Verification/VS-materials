@@ -1,4 +1,4 @@
-# Memcheck {#sec-memcheck}
+# Valgrind Memcheck {#sec-memcheck}
 
 Memcheck detektuje memorijske greške korisničkog programa. Kako ne vrši analizu izvornog koda već mašinskog, Memcheck ima mogućnost analize programa pisanom u bilo kom programskom jeziku. Za programe pisane u jezicima C i C++ detektuje sledeće probleme:
 
@@ -13,3 +13,11 @@ Memcheck detektuje memorijske greške korisničkog programa. Kako ne vrši anali
 - Prosledivanje loših vrednosti za veličinu memorijskog prostora funkcijama za alokaciju memorije, npr. negativnih.
 
 - Curenje memorije, npr. gubitak pokazivača na alociran prostor.
+
+{{< include ./01_uninitialized/index.qmd >}}
+{{< include ./02_undefined/index.qmd >}}
+{{< include ./03_malloc/index.qmd >}}
+{{< include ./04_new_delete/index.qmd >}}
+{{< include ./05_overlap/index.qmd >}}
+{{< include ./06_fishy_arguments/index.qmd >}}
+{{< include ./07_misc/index.qmd >}}

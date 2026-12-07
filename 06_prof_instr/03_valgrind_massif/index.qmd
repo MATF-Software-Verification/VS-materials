@@ -1,4 +1,4 @@
-# Massif {#sec-massif}
+# Valgrind Massif {#sec-massif}
 
 Massif je profajler hip memorije - beleži iskorišćen prostor i dodatne bajtove koji se zauzimaju radi poravnanja i vođenja evidencije bajtova u upotrebi. Može da meri i zauzeće memorije na steku, ali to ne radi bez uključivanja dodatne opcije (`--stacks=yes`) jer dosta usporava rad alata.
 
@@ -9,6 +9,8 @@ Kao i pri upotrebi drugih Valgrind alata, program prevodimo sa simbolima za deba
 `ms_print` proizvodi graf koji prikazuje zauzeće memorije tokom izvršavanja programa, kao i detaljnije informacije o različitim tačkama programa koje su odgovorne za alokaciju/dealokaciju memorije. Vrednosti na y osi predstavljaju presek stanja iskorišćenosti memorije u određenom vremenskom trenutku. Na x osi, Massif podrazumevano koristi broj izvršenih instrukcija kao jedinicu vremena. To se može promeniti opcijom `--time-unit=B` da jedinica vremena bude broj bajtova alociran/dealociran na hipu.
 
 Massif pravi preseke stanja iskorišćenosti memorije za svaku alokaciju i dealokaciju hipa, ali ako se program duže izvršava Massif ređe pravi preseke. Kada dostigne maksimalni broj preseka, odbaci oko pola ranijih preseka. Podrazumevan broj preseka koje čuva je 100, ali se to može promeniti opcijom `--max-snapshots`. Detaljnije obrađeni preseci su na grafu predstavljeni simbolom `@`. Podrazumevano detaljnije obrađuje svaki deseti presek, ali se i to može promeniti opcijom `--detailed-freq`.
+
+## Primer: Generisanje grafika zauzeća memorije
 
 ``` bash
 $ valgrind --tool=massif ./massif_example.out

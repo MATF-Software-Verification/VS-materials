@@ -34,20 +34,13 @@ book:
       chapters:
         - "05_fuzztest/index.qmd"
 
-    # - part: "Profajliranje instrumentacijom"
-    #   chapters:
-    #     - "06_prof_instr/index.qmd"
-    #     - "06_prof_instr/01_valgrind/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/01_uninitialized/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/02_undefined/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/03_malloc/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/04_new_delete/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/05_overlap/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/06_fishy_arguments/index.qmd"
-    #     - "06_prof_instr/02_valgrind_memcheck/07_misc/index.qmd"
-    #     - "06_prof_instr/03_valgrind_massif/index.qmd"
-    #     - "06_prof_instr/04_valgrind_dhat/index.qmd"
+    - part: "Profajliranje instrumentacijom"
+      chapters:
+        - "06_prof_instr/index.qmd"
+        - "06_prof_instr/01_valgrind/index.qmd"
+        - "06_prof_instr/02_valgrind_memcheck/index.qmd"
+        - "06_prof_instr/03_valgrind_massif/index.qmd"
+        - "06_prof_instr/04_valgrind_dhat/index.qmd"
     #     - "06_prof_instr/05_valgrind_cachegrind/index.qmd"
     #     - "06_prof_instr/05_valgrind_cachegrind/01_loops/index.qmd"
     #     - "06_prof_instr/05_valgrind_cachegrind/02_matrices/index.qmd"

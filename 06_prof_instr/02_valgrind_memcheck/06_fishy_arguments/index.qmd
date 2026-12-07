@@ -1,4 +1,4 @@
-# Detekcija neispravnog argumenta pri alokaciji memorije {#sec-detekcija-neispravnog-argumenta-pri-alokaciji-memorije}
+## Primer: Detekcija neispravnog argumenta pri alokaciji memorije {#sec-detekcija-neispravnog-argumenta-pri-alokaciji-memorije}
 
 Memcheck može da detekuje grešku slanja negativnog argumenta za veličinu alociranog prostora. Program `06_fishy_arguments.c` ilustruje tu grešku. Ukoliko se program pokrene za negativne brojeve neće se ništa desiti jer petlja u tom slučaju neće imati ni jednu iteraciju, pa neće biti ni poziva `malloc` funkcije. Pozivi sa `n < 27` neće biti problematični - sve će se lepo alocirati i osloboditi. Imaćemo samo prijavljeno upozorenje:
 

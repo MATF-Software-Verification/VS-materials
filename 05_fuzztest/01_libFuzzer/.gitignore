@@ -1,3 +1,4 @@
 fuzz_me
 crash-*
 test_corpus/ 
+corpus/
