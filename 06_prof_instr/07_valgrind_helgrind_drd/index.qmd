@@ -1,4 +1,4 @@
-# Helgrind / DRD {#sec-helgrind--drd}
+# Valgrind Helgrind i DRD {#sec-helgrind--drd}
 
 Helgrind je alat u sklopu programskog paketa Valgrind koji otkriva greške sinhronizacije prilikom upotrebe modela niti `POSIX`.
 
@@ -16,3 +16,8 @@ Problemi poput ovih imaju kao rezultat nereproduktivne, vremenski zavisne padove
   Zadržavanje podataka           NE         DA
 
 Alati *DRD* i *Helgrind* ne koriste iste algoritme za otkrivanje grešaka, samim tim ne otkrivaju iste tipove grešaka, iako imaju veliki broj poklapanja. Helgrind proizvodi izlaze koji su lakši za interpretaciju, dok *DRD* ima bolje performanse.
+
+{{< include ./01_misused_api/index.qmd >}}
+{{< include ./02_deadlock/index.qmd >}}
+{{< include ./03_data_race/index.qmd >}}
+{{< include ./04_lock_hold/index.qmd >}}

@@ -1,4 +1,4 @@
-# Zadržavanje katanaca {#sec-zadrux17eavanje-katanaca}
+## Primer: Zadržavanje katanaca {#sec-zadrux17eavanje-katanaca}
 
 Prilikom rada niti može doći do pojave zadržavanja katanca *(eng. lock contention)*, pri kojoj jedna nit ne može da radi zbog blokiranja drugih niti. Dešava se da nit mora da čeka da muteks ili sinhronizacioni *reader-writer* objekat bude otključan od strane druge niti. Ovakva pojava je nepoželjna u višenitnim sistemima, a alat *DRD* otkriva ovaj tip problema. Zadržavanje katanaca stvara kašnjenja koja bi trebalo da budu što kraća. Opcije `--exclusive-threshold=<n>` i `--shared-threshold=<n>` omogućavaju da DRD otkrije preterano zadržavanje katanca, tako što će prijaviti svako zadržavanje katanca koje je duže od zadatog praga. Alat *Helgrind* ne otkriva ovakav tip grešaka.
 

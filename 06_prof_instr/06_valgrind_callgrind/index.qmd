@@ -1,4 +1,4 @@
-# Callgrind {#sec-callgrind}
+# Valgrind Callgrind {#sec-callgrind}
 
 Callgrind je alat koji generiše listu poziva funkcija korisničkog programa u vidu grafa. U osnovnim podešavanjima sakupljeni podaci obuhvataju broj izvršenih instrukcija, njihov odnos sa linijom u izvršnom kodu, odnos pozivalac/pozvani između funkcija, kao i broj takvih poziva.
 
@@ -11,3 +11,8 @@ Alat Cachegrind sakuplja podatke, odnosno broji događaje koji se dešavaju dire
 Zahvaljujući grafu poziva, može da se odredi, počevši od `main` funkcije, koja funkcija ima najveću cenu poziva. Odnos pozivalac/pozvani koristan je za profajliranje funkcija koje imaju više poziva iz raznih funkcija. Tada možemo optimizovati program promenom koda u funkciji koja poziva, odnosno smanjenjem broja poziva.
 
 Dodatno može da vrši analizu upotrebe keš memorije i profajliranje grana programa slično kao kod Cachegrind-a. Za takvo profajliranje potrebno je uključiti opcije `--cache-sim=yes` i `--branch-sim=yes`. Stoga Callgrind možemo smatrati i proširenjem Cachegrind-a.
+
+{{< include ./01_students/index.qmd >}}
+{{< include ./02_pattern_search/index.qmd >}}
+{{< include ./03_sort/index.qmd >}}
+{{< include ./04_prime/index.qmd >}}

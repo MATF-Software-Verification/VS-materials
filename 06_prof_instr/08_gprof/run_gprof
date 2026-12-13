@@ -1,0 +1,8 @@
+#!/bin/bash
+
+set -xe;
+
+make
+./sort_workload
+gprof ./sort_workload gmon.out > gprof.txt
+less gprof.txt

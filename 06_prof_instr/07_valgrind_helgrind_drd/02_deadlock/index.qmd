@@ -1,4 +1,4 @@
-# Potencijalno blokiranje niti {#sec-potencijalno-blokiranje-niti}
+## Primer: Potencijalno blokiranje niti {#sec-potencijalno-blokiranje-niti}
 
 *Helgrind* prati redosled kojim niti zaključavaju promenljive. Tako detektuje potencijalne delove kôda koji mogu dovesti do blokiranja niti. Na ovaj način je moguće otkriti greške koje se nisu javile tokom testiranja programa, ali mogu da se pojave kasnije tokom korišćenja.
 

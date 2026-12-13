@@ -1,4 +1,4 @@
-# Trka za podacima {#sec-trka-za-podacima}
+## Primer: Trka za podacima {#sec-trka-za-podacima}
 
 Trka za podacima *(eng. Data race)* može da se javi usled nedostatka adekvatnog zaključavanja ili sinhronizacije. Pristup podacima bez adekvatnog zaključavanja ili sinhronizacije se odnosi na problem kada dve ili više niti pristupaju deljenom podatku bez sinhronizacije. Na ovaj način je moguće da dve ili više niti u istom trenutku pristupe deljenom objektu.
 

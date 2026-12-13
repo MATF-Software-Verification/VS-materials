@@ -1,4 +1,4 @@
-# Primer: Prosti brojevi {#sec-primer-prosti-brojevi}
+## Vežba: Prosti brojevi {#sec-primer-prosti-brojevi}
 
 Program koristi ne tako jeftinu bibliotečku funkciju `sqrt`.
 

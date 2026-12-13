@@ -1,4 +1,4 @@
-# Loša upotreba interfejsa za programiranje `POSIX` niti {#sec-loux161a-upotreba-intefejsa-za-programiranje-posix-niti}
+## Primer: Loša upotreba `pthread` interfejsa {#sec-loux161a-upotreba-intefejsa-za-programiranje-posix-niti}
 
 Mnoge implementacije interfejsa su optimizovane radi kraćeg vremena izvršavanja. Takve implementacije se neće buniti na određene greške (ako muteks otključa neka druga nit, a ne ona koja ga je zaključala).
 
