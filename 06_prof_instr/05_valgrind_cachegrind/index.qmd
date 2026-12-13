@@ -1,4 +1,4 @@
-# Cachegrind {#sec-cachegrind}
+# Valgrind Cachegrind {#sec-cachegrind}
 
 Merenje performansi keša je postalo važno jer se eksponencijalno povećava razlika u brzini RAM memorije i performansi procesora. Uloga keša je da premosti tu razliku u brzini. Da bismo utvrdili koliko je keš sposoban da to učini prate se pogodci (*hits*) i promašaji (*misses*) keša. Jedan od koraka za poboljšanje je da se smanji broj promašaja na najvišim nivoima keša.
 

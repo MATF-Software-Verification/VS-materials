@@ -1,4 +1,3 @@
-/* 1st very simple example to demostrate Cachegrind */
 #include <stdio.h>
 #define N 1000
 

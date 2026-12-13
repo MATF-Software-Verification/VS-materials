@@ -1,5 +1,9 @@
 ## Primer: Petlje {#sec-primer-petlje}
 
+```c
+{{< include 01_loops/loops-fast.c >}}
+```
+
 Matrica se popunjava u `main` funkciji, a čita u funkciji `array_sum`. Iz konzole izvršavamo komandu:
 
 ``` bash
@@ -133,6 +137,10 @@ ili otvaranjem u KCachegrind -u.
 
 U programu `loops_slow` se elementima matrice ne pristupa po vrstama već po kolonama.
 
+```c
+{{< include 01_loops/loops-slow.c >}}
+```
+
 ``` bash
 $ valgrind --tool=cachegrind --cache-sim=yes ./loops-slow
 ```
@@ -149,6 +157,6 @@ $ valgrind --tool=cachegrind --cache-sim=yes --D1=65536,8,64 ./loops-slow
 
 Sa toliko velikim D1 kešom možemo imati 1024 linije u jednom trenutku, pa je onda nakon prvih 1000 promašaja za prvi element svake vrste, istovremeno u D1 keš učitano prvih 8 kolona matrice, pa za narednih 7 kolona nećemo imati promašaje. Dakle, otprilike svaka 8 kolona će generisati novih 1000 promašaja. Iz tog razloga imamo oko 125000 promašaja prilikom pisanja na D1. Programu `loops_fast` je dovoljan duplo manji D1 keš za iste performanse.
 
-[^loop1]: Veličina keša i linije na konkretnom procesoru se može saznati izvršavanjem:
+[^loop1]: Veličina keša i linije na konkretnom procesoru se može saznati izvršavanjem `lscpu`
 
 [^loop2]: Pretpostavljamo da je politika zamene linija keša takva da se najranije ubačene linije izbace prve.
