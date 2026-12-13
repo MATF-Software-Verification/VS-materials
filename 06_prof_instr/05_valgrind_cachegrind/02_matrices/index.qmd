@@ -1,4 +1,4 @@
-# Primer: Množenje matrica {#sec-primer-mnoux17eenje-matrica}
+## Primer: Množenje matrica {#sec-primer-mnoux17eenje-matrica}
 
 Programi: `matrix_slowest`, `matrix_slower`, `matrix_medium` i `matrix_mediumish`, implementiraju množenje matrica.
 

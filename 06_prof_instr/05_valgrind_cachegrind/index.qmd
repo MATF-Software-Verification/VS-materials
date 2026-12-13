@@ -59,3 +59,6 @@ Cachegrind nam može otkriti gde imamo usko grlo u programu, ali nam ne može re
 Na novijim GNU/Linux distribucijama se prilikom ponovnih pokretanja istog programa deljene biblioteke učitavaju na različite lokacije, iz bezbednosnih razloga. To takođe može uticati na varijacije u rezultatima različitog profajliranja istog programa.
 
 Dakle, ne treba se uzdati da su podaci veoma precizni, ali su svakako korisni.
+
+{{< include 01_loops/index.qmd >}}
+{{< include 02_matrices/index.qmd >}}

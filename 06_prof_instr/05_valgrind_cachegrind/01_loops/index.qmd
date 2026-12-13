@@ -1,4 +1,4 @@
-# Primer: Petlje {#sec-primer-petlje}
+## Primer: Petlje {#sec-primer-petlje}
 
 Matrica se popunjava u `main` funkciji, a čita u funkciji `array_sum`. Iz konzole izvršavamo komandu:
 
@@ -9,11 +9,11 @@ $ kcachegrind cachegrind.out.*
 
 Na ekranu vidimo izveštaj na nivou celog programa i vidimo da program ima preko 125 000 promašaja prilikom čitanja podataka sa D1 i LL nivoa keša.
 
-![image](images/cache1_1.png)
+![image](01_loops/images/cache1_1.png)
 
 Istaknute su nam konkretne linije u kojima je bilo promašaja, zajedno sa brojem promašaja. Uočavamo da imamo po 125 000 promašaja obe petlje, i u main i u array sum funkciji.
 
-![image](images/cache1_2.png)
+![image](01_loops/images/cache1_2.png)
 
 Cela matrica ima `1000 x 1000 x 8B = 8MB`. Veličina keša [^loop1], npr:
 
@@ -129,7 +129,7 @@ Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw
 
 ili otvaranjem u KCachegrind -u.
 
-![image](images/cache1_3.png)
+![image](01_loops/images/cache1_3.png)
 
 U programu `loops_slow` se elementima matrice ne pristupa po vrstama već po kolonama.
 
@@ -139,7 +139,7 @@ $ valgrind --tool=cachegrind --cache-sim=yes ./loops-slow
 
 Prilikom učitavanja podataka u keš, učitavaju se zajedno podaci koji su blizu u memoriji pod pretpostavkom da će biti uskoro upotrebljeni. Tako se učitava pored jednog elementa vrste i oni koji su za njim u vrsti jer nam je matrica tako alocirana. U petlji u main funkciji pristupamo jednom elementu, a potom narednom elementu iz iste kolone. Ta dva elementa, za dovoljno veliku matricu ne moraju biti zajedno učitani u keš. Ukoliko je D1 keš veličine 32KB i ako je veličina linije keša 64B, tj. 8 double vrednosti, imamo 512 linija keša. Prilikom pristupanja elementu `a``[``0``]``[``0``]`, potrebno ga je dovući u keš D1. Sa njim će u D1 biti učitano i narednih 7, do `a``[``0``]``[``7``]`. U narednom koraku nam treba element `a``[``1``]``[``0``]` i njega nema u kešu, imamo još jedan promašaj. Možemo imati najviše 512 linija istovremeno prisutnih u kešu stoga posle prvog elementa 512. vrste, moraće da se izbacuju najranije učitane linije, da bi se napravio prostor za nove podatke [^loop2]. Iz tog razloga imamo 1000000 promašaja na D1 prilikom pisanja u matricu. Nijedan element matrice nije u D1 kešu u trenutku kada je potreban.
 
-![image](images/cache2_1.png)
+![image](01_loops/images/cache2_1.png)
 
 Ukoliko povećamo D1 keš na 64KB, imaćemo sličnu situaciju kao sa prethodnim programom sa oko 125000 promašaja prilikom pisanja na kešu D1.
 

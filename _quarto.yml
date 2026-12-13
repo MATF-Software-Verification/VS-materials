@@ -41,7 +41,7 @@ book:
         - "06_prof_instr/02_valgrind_memcheck/index.qmd"
         - "06_prof_instr/03_valgrind_massif/index.qmd"
         - "06_prof_instr/04_valgrind_dhat/index.qmd"
-    #     - "06_prof_instr/05_valgrind_cachegrind/index.qmd"
+        - "06_prof_instr/05_valgrind_cachegrind/index.qmd"
     #     - "06_prof_instr/05_valgrind_cachegrind/01_loops/index.qmd"
     #     - "06_prof_instr/05_valgrind_cachegrind/02_matrices/index.qmd"
     #     - "06_prof_instr/06_valgrind_callgrind/index.qmd"
@@ -110,6 +110,7 @@ format:
     toc: true
     number-sections: true
     number-depth: 3
+    # keep-tex: true
     geometry:
       - left=1in
       - right=1in
