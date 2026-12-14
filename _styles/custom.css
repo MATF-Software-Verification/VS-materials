@@ -8,6 +8,11 @@ code {
   border-radius: 3px;
   font-family: "Consolas", "Monaco", "Courier New", monospace;
 }
+/* Inline code in dark mode */
+.quarto-dark code {
+  background-color: #2b2b2b;
+  color: #e0c097;
+}
 
 /* Emphasized tool names (italic) get a subtle muted color */
 em {

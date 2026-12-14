@@ -86,8 +86,12 @@ book:
 
 format:
   html:
-    theme: cosmo
+    theme: 
+      light: cosmo
+      dark: darkly
+    darkmode: true
     toc: true
+    toc-expand: 1
     code-copy: true
     search: true
     number-sections: true
