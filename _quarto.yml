@@ -2,11 +2,12 @@ project:
   type: book
 
 lang: sr-Latn
+date-format: "DD. MM. YYYY."
 
 book:
   title: "Alati za verifikaciju softvera"
   author: "Ivan Ristović"
-  date: "2026-12-01"
+  date: "2026-12-14"
   chapters:
     - index.qmd
 
