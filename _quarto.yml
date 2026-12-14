@@ -54,9 +54,9 @@ book:
         - "07_prof_sampling/02_intel_vtune/index.qmd"
         - "07_prof_sampling/03_async_profiler/index.qmd"
 
-    # - part: "eBPF"
-    #   chapters:
-    #     - "08_ebpf/index.qmd"
+    - part: "Profajliranje na kernel nivou"
+      chapters:
+        - "08_ebpf/index.qmd"
 
     # - part: "Simboličko izvršavanje (alat KLEE)"
     #   chapters:

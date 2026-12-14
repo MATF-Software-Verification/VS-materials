@@ -1,34 +1,50 @@
-# eBPF {#sec-ebpf}
+# Extended Berkeley Packet Filter (eBPF) {#sec-ebpf}
 
-[eBPF](https://ebpf.io/) je mehanizam u Linux kernelu koji omogućava da se mali programi bezbedno učitaju u kernel i izvršavaju na definisanim tačkama: mrežni događaji, sistemski pozivi, funkcije kernela, tracepoint-i, perf događaji i druge lokacije. U ovom poglavlju eBPF tretiramo kao alat za posmatranje sistema i profajliranje, a ne kao zaseban projekat za pisanje kernel ekstenzija.
+eBPF je mehanizam u Linux kernelu koji omogućava bezbedno učitavanje i izvršavanje malih programa u kernelu radi praćenja mrežnih događaja, sistemskih poziva, funkcija kernela, tačaka praćenja (eng. tracepoints), perf događaja i slično. U ovom poglavlju eBPF posmatramo kao alat za nadgledanje sistema i profajliranje, a ne kao zaseban projekat za razvoj kernel ekstenzija.
 
-Za razliku od prethodnih laboratorijskih vežbi, primeri u ovom poglavlju su komandni obrasci i očekivani oblici izlaza. Ne oslanjaju se na lokalne build skripte, jer eBPF zavisi od verzije kernela, BTF informacija, capability-ja, distribucije i ograničenja kontejnera.
+Za razliku od prethodnih laboratorijskih vežbi, primeri u ovom poglavlju predstavljeni su kao komandni obrasci i očekivani oblici izlaza. Ne oslanjaju se na lokalne skripte za izgradnju (build skripte), jer rad sa eBPF-om zavisi od verzije kernela, dostupnosti BTF [^1] informacija, konfiguracije sistema, distribucije i ograničenja kontejnerskog okruženja.
+
+[^1]: BTF je skraćenica za BPF Type Format. To je kompaktan format metapodataka koji opisuje tipove podataka i strukture koje koriste eBPF programi i Linux kernel. Na primer, može da opiše polja u strukturi kernela, njihova imena i raspored u memoriji.
+
+Za osnovne vežbe sa eBPF-om korisni su alati bpftrace i BCC, simboli za debagovanje i zaglavlja kernela koja odgovaraju trenutno pokrenutom kernelu. Nazivi paketa zavise od distribucije. Primer instalacije na sistemima Ubuntu/Debian:
+
+```bash
+sudo apt-get install bpftrace bpfcc-tools linux-headers-$(uname -r)
+```
+
+Provera instalacije:
+
+```bash
+bpftrace --version
+sudo bpftrace -l 'tracepoint:syscalls:sys_enter_*' | head
+```
+
+Ako alati prijavljuju greške u vezi sa dozvolama, treba proveriti dostupne capability-je, vrednosti parametara `perf_event_paranoid` i `kptr_restrict`, dostupnost BTF informacija i to da li se vežba izvršava unutar kontejnera.
 
 ## Model izvršavanja {#sec-ebpf-model}
 
-Tipičan eBPF tok ima dva dela:
+Tipičan tok rada sa eBPF-om sastoji se iz dva dela:
 
-- **Kernel program**: mali program koji se izvršava kada se dogodi određeni događaj.
+- **Program u kernelu:** mali program koji se izvršava kada se dogodi određeni događaj.
+- **Korisnički program:** alat koji učitava eBPF program, čita mape, prikazuje rezultate i završava merenje.
 
-- **Korisnički program**: alat koji učitava eBPF program, čita mape, prikazuje rezultate i gasi merenje.
+Pre učitavanja, kernel proverava eBPF program pomoću verifikatora. Verifikator odbacuje programe koji mogu da pristupe nevažećim memorijskim lokacijama, sadrže petlje čije izvršavanje nije moguće ograničiti, koriste nedozvoljene pomoćne funkcije ili ne omogućavaju dokazivanje bezbednosti pristupa podacima.
 
-Pre učitavanja, kernel proverava eBPF program verifier-om. Verifier odbija programe koji mogu da pristupe nevažećoj memoriji, imaju neograničene petlje, koriste nedozvoljene helper funkcije ili ne mogu da dokažu bezbednost pristupa. Zbog toga je eBPF moćan, ali nije proizvoljno izvršavanje koda u kernelu.
-
-Podaci se najčešće razmenjuju kroz *mape*. Mapa može biti brojač, histogram, tabela po PID-u, tabela po steku ili ring buffer za događaje. Ovaj model je važan za tumačenje rezultata: eBPF program obično radi minimalan posao na događaju, a korisnički alat kasnije prikazuje agregirani rezultat.
+Podaci se najčešće razmenjuju pomoću mapa. Mapa može da predstavlja brojač, histogram, tabelu indeksiranu PID-om, tabelu stekova ili ring buffer za prenos događaja. Ovaj model je važan za tumačenje rezultata: eBPF program obično obavlja minimalan posao prilikom nastanka događaja, dok korisnički alat naknadno prikazuje agregirane rezultate.
 
 ## bpftrace {#sec-ebpf-bpftrace}
 
-[bpftrace](https://bpftrace.org/) je visok nivo za brze eBPF skripte i jednolinijske provere. Dobar je kada pitanje može da se izrazi kao: kada se dogodi ovaj događaj, uvećaj brojač, zabeleži argument, napravi histogram ili ispiši proces.
+bpftrace je alat visokog nivoa za pisanje kratkih eBPF skripti i izvršavanje jednolinijskih provera. Posebno je koristan kada se problem može formulisati na sledeći način: kada se dogodi određeni događaj, uvećaj brojač, zabeleži argument, izračunaj histogram ili ispiši naziv procesa.
 
 Brojanje poziva sistemskog poziva `openat` po procesu:
 
-``` bash
-$ sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'
+```bash
+sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'
 ```
 
-Očekivani oblik izlaza posle prekida kombinacijom `Ctrl-C`:
+Očekivani oblik izlaza nakon prekida izvršavanja kombinacijom tastera Ctrl-C:
 
-``` text
+```text
 @[bash]: 3
 @[python3]: 18
 @[java]: 42
@@ -36,42 +52,42 @@ Očekivani oblik izlaza posle prekida kombinacijom `Ctrl-C`:
 
 Histogram veličina pročitanih blokova:
 
-``` bash
-$ sudo bpftrace -e 'tracepoint:syscalls:sys_exit_read /args->ret > 0/ { @bytes = hist(args->ret); }'
+```bash
+sudo bpftrace -e 'tracepoint:syscalls:sys_exit_read /args->ret > 0/ { @bytes = hist(args->ret); }'
 ```
 
-Praćenje ulaza u funkciju kernela:
+Praćenje ulazaka u funkciju kernela:
 
-``` bash
-$ sudo bpftrace -e 'kprobe:vfs_read { @[comm] = count(); }'
+```bash
+sudo bpftrace -e 'kprobe:vfs_read { @[comm] = count(); }'
 ```
 
-Praćenje korisničke funkcije preko uprobe-a zahteva putanju do biblioteke ili izvršne datoteke. Primer za `malloc` iz `libc`:
+Praćenje korisničke funkcije pomoću uprobe-a zahteva putanju do odgovarajuće biblioteke ili izvršne datoteke. Primer za funkciju `malloc` iz biblioteke libc:
 
-``` bash
-$ sudo bpftrace -e 'uprobe:/lib/x86_64-linux-gnu/libc.so.6:malloc { @[ustack] = count(); }'
+```bash
+sudo bpftrace -e 'uprobe:/lib/x86_64-linux-gnu/libc.so.6:malloc { @[ustack] = count(); }'
 ```
 
-Putanja do `libc` zavisi od distribucije. Pre upotrebe proveriti je komandom `ldd` ili `ldconfig -p`.
+Putanja do biblioteke libc zavisi od distribucije. Pre upotrebe treba je proveriti pomoću komande `ldd` ili `ldconfig -p`.
 
 ## BCC {#sec-ebpf-bcc}
 
-[BCC](https://github.com/iovisor/bcc) je skup alata i biblioteka za pisanje eBPF programa iz Python-a i C-sličnog eBPF koda. U nastavi je koristan iz dva razloga: već dolazi sa praktičnim alatima, a zatim se može pokazati kako izgleda mali prilagođeni tracer.
+BCC je skup alata i biblioteka za razvoj eBPF programa pomoću Pythona i koda sličnog jeziku C. U nastavi je koristan iz dva razloga: sadrži gotove praktične alate, a zatim omogućava prikaz načina na koji se razvija jednostavan prilagođeni tracer.
 
 Primeri gotovih alata:
 
-``` bash
-$ sudo execsnoop
-$ sudo opensnoop
-$ sudo biolatency
-$ sudo runqlat
+```bash
+sudo execsnoop
+sudo opensnoop
+sudo biolatency
+sudo runqlat
 ```
 
-`execsnoop` prikazuje pokretanje procesa, `opensnoop` otvaranje datoteka, `biolatency` latenciju blok uređaja, a `runqlat` čekanje zadataka u scheduler redu.
+Alat `execsnoop` prikazuje pokretanje procesa, `opensnoop` otvaranje datoteka, `biolatency` latenciju operacija nad blok uređajima, a `runqlat` vreme čekanja zadataka u redu raspoređivača (scheduler).
 
-Minimalni oblik BCC skripte je:
+Minimalni primer BCC skripte:
 
-``` python
+```python
 from bcc import BPF
 
 program = r"""
@@ -86,69 +102,36 @@ b.attach_kprobe(event="do_execveat_common", fn_name="trace_exec")
 b.trace_print()
 ```
 
-Ovaj primer je namerno pojednostavljen. U realnom materijalu treba koristiti stabilne tracepoint-e kada postoje, jer se imena internih kernel funkcija mogu menjati između verzija kernela.
+Ovaj primer je namerno pojednostavljen. U stvarnom okruženju prednost treba dati stabilnim tracepoint-ovima kada su dostupni, jer se nazivi internih funkcija kernela mogu menjati između različitih verzija kernela.
 
 ## Profajliranje pomoću eBPF-a {#sec-ebpf-profajliranje}
 
-eBPF se često koristi za sistemsko profajliranje, naročito kada treba povezati korisničke i kernel stekove, off-CPU čekanje ili događaje koji nisu dobro pokriveni običnim aplikativnim profajlerom.
+eBPF se često koristi za sistemsko profajliranje, naročito kada je potrebno povezati stekove poziva korisničkog prostora i kernela, analizirati čekanje van procesora (off-CPU) ili pratiti događaje koji nisu dovoljno dobro pokriveni uobičajenim aplikativnim profajlerima.
 
-CPU profil preko `profile` probe u `bpftrace`-u:
+CPU profil pomoću profile probe u alatu bpftrace:
 
-``` bash
-$ sudo bpftrace -e 'profile:hz:99 { @[ustack] = count(); }'
+```bash
+sudo bpftrace -e 'profile:hz:99 { @[ustack] = count(); }'
 ```
 
-Ovakav profil uzorkuje korisničke stekove oko 99 puta u sekundi. Za kernel stekove koristi se `kstack`, a za kombinovanje oba pogleda često se koriste gotovi alati koji izvoz pretvaraju u flame graph.
+Ovaj profil uzorkuje stekove poziva korisničkog prostora približno 99 puta u sekundi. Za praćenje stekova poziva kernela koristi se `kstack`, dok se za kombinovanje oba pogleda često koriste gotovi alati koji prikupljene podatke pretvaraju u flame graph.
 
-Odnos prema `perf`-u je praktičan:
+Odnos između alata perf i eBPF-a može se praktično opisati na sledeći način:
 
-- `perf` je prvi izbor za lokalni CPU profil, hardverske događaje i standardni Linux tok rada.
+- `perf` je prvi izbor za lokalno CPU profajliranje, praćenje hardverskih događaja i standardni tok rada u Linux okruženju.
+- eBPF je pogodniji kada analiza zahteva dinamičko filtriranje događaja, izračunavanje histograma u kernelu ili povezivanje događaja sa PID-ovima, datotekama, mrežnim aktivnostima i događajima raspoređivača (scheduler).
+- Flame graph je format vizuelnog prikaza, a ne konkretan alat. Može se generisati na osnovu podataka prikupljenih pomoću alata `perf`, async-profiler, eBPF alata ili drugih izvora stekova poziva.
 
-- eBPF je jači kada pitanje zahteva dinamičko filtriranje događaja, histograme u kernelu, povezivanje sa PID-ovima, datotekama, mrežom ili scheduler događajima.
+## Dozvole i česte zamke {#sec-ebpf-dozvole-zamke}
 
-- Flame graph je format prikaza, ne konkretan alat. Može nastati iz `perf`, async-profiler-a, eBPF alata ili drugih izvora stekova.
+Vežbe sa eBPF-om često ne rade iz prvog pokušaja na studentskim računarima. To ne mora nužno da znači da postoji greška u skripti. Potrebno je proveriti sledeće:
 
-## Dozvole i zamke {#sec-ebpf-dozvole-zamke}
+- Kernel mora da podržava potrebne eBPF mogućnosti. Pojedini alati zahtevaju i dostupne BTF informacije.
+- Potrebne su odgovarajuće privilegije: često su to root, `CAP_BPF`, `CAP_PERFMON` ili odgovarajuća podešavanja, u zavisnosti od verzije i konfiguracije kernela.
+- Vrednosti parametara `perf_event_paranoid`, `kptr_restrict` i slična bezbednosna podešavanja mogu ograničiti pristup događajima ili simbolima.
+- Kontejnerska okruženja često nemaju potrebne capability-je ili pristup direktorijumu `/sys/kernel`.
+- Kprobe postavljen na internu funkciju kernela manje je stabilan od tracepoint-a.
+- Uprobe zavisi od putanje do biblioteke, dostupnosti simbola i optimizacija primenjenih prilikom prevođenja korisničkog programa.
 
-eBPF vežbe često ne rade iz prve na studentskim mašinama. To nije nužno greška u skripti. Proveriti sledeće:
+Kada eBPF program ne može da se učita, prvi korak je pregled poruke koju ispisuje verifikator (verifier). Ona često ukazuje na to da bezbednost pristupa memoriji nije mogla da se dokaže, da pomoćna funkcija (helper) nije dozvoljena za dati tip programa ili da tip podataka ne odgovara izabranom događaju.
 
-- Kernel mora podržavati potrebne eBPF mogućnosti i BTF informacije za neke alate.
-
-- Potrebne su privilegije: često `root`, `CAP_BPF`, `CAP_PERFMON` ili slična podešavanja, u zavisnosti od kernela.
-
-- `perf_event_paranoid`, `kptr_restrict` i slična podešavanja mogu sakriti događaje ili simbole.
-
-- Kontejneri često nemaju potrebne capability-je ili pristup '/sys/kernel'.
-
-- Kprobe na internu kernel funkciju je manje stabilan od tracepoint-a.
-
-- Uprobe zavisi od putanje biblioteke, simbola i optimizacija korisničkog programa.
-
-Kada eBPF program ne može da se učita, prvo pročitati poruku verifier-a. Ona često pokazuje da pristup memoriji nije dokazan kao bezbedan, da helper nije dozvoljen za taj tip programa ili da je tip podataka pogrešan za izabrani događaj.
-
-## Instalacija
-
-### eBPF alati {#sec-instalacija-ebpf}
-
-Za osnovne eBPF vežbe korisni su `bpftrace`, BCC alati, simboli za debagovanje i kernel zaglavlja koja odgovaraju pokrenutom kernelu. Nazivi paketa zavise od distribucije.
-
-Primer za Ubuntu/Debian sisteme:
-
-``` bash
-$ sudo apt-get install bpftrace bpfcc-tools linux-headers-$(uname -r)
-```
-
-Primer za Arch Linux:
-
-``` bash
-$ sudo pacman -S bpftrace bcc
-```
-
-Provera osnovne instalacije:
-
-``` bash
-$ bpftrace --version
-$ sudo bpftrace -l 'tracepoint:syscalls:sys_enter_*' | head
-```
-
-Ako alati prijavljuju greške sa dozvolama, proveriti capability-je, `perf_event_paranoid`, `kptr_restrict`, dostupnost BTF-a i to da li se vežba pokreće unutar kontejnera.
