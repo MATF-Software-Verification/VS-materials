@@ -4,6 +4,20 @@
 
 VTune se može koristiti iz grafičkog interfejsa i iz komandne linije. U ovim materijalima prikazujemo komandne šablone, jer su pogodniji za ponavljanje vežbi i za dokumentovanje merenja. Primeri nisu lokalno provereni u repozitorijumu, pošto VTune zahteva zasebnu instalaciju i često dodatne dozvole za hardversko uzorkovanje.
 
+Intel VTune Profiler se instalira kroz Intel oneAPI pakete ili kao zaseban VTune Profiler paket, u zavisnosti od operativnog sistema. Posle instalacije proveriti da li je komanda `vtune` dostupna:
+
+``` bash
+$ vtune --version
+```
+
+Ako komanda nije u putanji, potrebno je učitati okruženje koje instalacija isporučuje. Kod oneAPI instalacije to je najčešće skripta `setvars.sh`:
+
+``` bash
+$ source /opt/intel/oneapi/setvars.sh
+```
+
+Za hardversko uzorkovanje mogu biti potrebna dodatna podešavanja drajvera, kernela ili korisničkih dozvola. Ta podešavanja zavise od sistema, pa ih treba proveriti u zvaničnom instalacionom uputstvu za korišćenu verziju VTune-a.
+
 ## Česte analize {#sec-vtune-ceste-analize}
 
 - **Hotspots**: pronalazi funkcije i pozive u kojima program troši najviše CPU vremena. Ovo je početna analiza za većinu programa.
@@ -14,7 +28,7 @@ VTune se može koristiti iz grafičkog interfejsa i iz komandne linije. U ovim m
 
 - **Threading**: prikazuje neravnotežu između niti, čekanje na zaključavanja, previše niti i delove izvršavanja u kojima jezgra ostaju neiskorišćena.
 
-## Komandni tok rada {#sec-vtune-komandni-tok-rada}
+## Tok rada {#sec-vtune-komandni-tok-rada}
 
 Program prvo treba prevesti u konfiguraciji koja odgovara pitanju koje merimo. Za traženje uskih grla koristi se optimizovana verzija, ali sa simbolima za debagovanje, jer simboli omogućavaju da se uzorci vežu za funkcije i linije koda.
 
@@ -77,20 +91,3 @@ Kod memorijski intenzivnih programa obratiti pažnju na lokalnost podataka. Memo
 
 `perf` je dobar prvi izbor na Linux sistemima kada treba brzo sakupiti profil ili proveriti hardverske događaje bez teške instalacije. VTune ima bogatije grupisanje nalaza, grafički interfejs i unapred definisane analize za niti, memoriju i mikroarhitekturu. U praksi je koristan tok rada da se `perf` koristi za brzu potvrdu problema, a VTune za detaljniju analizu kada je usko grlo dovoljno važno.
 
-## Instalacija
-
-### Intel VTune Profiler {#sec-instalacija-intel-vtune-profiler}
-
-Intel VTune Profiler se instalira kroz Intel oneAPI pakete ili kao zaseban VTune Profiler paket, u zavisnosti od operativnog sistema. Posle instalacije proveriti da li je komanda `vtune` dostupna:
-
-``` bash
-$ vtune --version
-```
-
-Ako komanda nije u putanji, potrebno je učitati okruženje koje instalacija isporučuje. Kod oneAPI instalacije to je najčešće skripta `setvars.sh`:
-
-``` bash
-$ source /opt/intel/oneapi/setvars.sh
-```
-
-Za hardversko uzorkovanje mogu biti potrebna dodatna podešavanja drajvera, kernela ili korisničkih dozvola. Ta podešavanja zavise od sistema, pa ih treba proveriti u zvaničnom instalacionom uputstvu za korišćenu verziju VTune-a.

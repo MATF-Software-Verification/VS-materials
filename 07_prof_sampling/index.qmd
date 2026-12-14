@@ -1,10 +1,10 @@
-# Profajliranje uzorkovanjem {#sec-profajliranje-uzorkovanjem}
+# Osnovni principi profajliranja uzorkovanjem {#sec-profajliranje-uzorkovanjem}
 
 Profajleri u ovom poglavlju periodično uzorkuju stanje procesa ili koriste hardverske brojače. Dobijeni profil je statistički prikaz izvršavanja: pokazuje gde program provodi vreme i koji hardverski događaji prate to izvršavanje. Takav rezultat treba tumačiti uz reprezentativan ulaz i dovoljno dugo pokretanje.
 
 `perf` je osnovni Linux alat za ovaj tip analize. Intel VTune Profiler dodaje gotove analize za niti, memoriju i mikroarhitekturu, uz veći instalacioni i operativni trošak. Za Java programe, async-profiler daje praktičan put do profila Java metoda, alokacija i zaključavanja bez prevođenja posebne verzije aplikacije.
 
-## Kada koristiti uzorkovanje {#sec-kada-koristiti-uzorkovanje}
+## Kada koristiti profajliranje uzorkovanjem {#sec-kada-koristiti-uzorkovanje}
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Pitanje                                         Alat                                                            Napomena
@@ -19,3 +19,33 @@ Profajleri u ovom poglavlju periodično uzorkuju stanje procesa ili koriste hard
 
   Treba sistemski pogled kroz procese i kernel    `perf`, eBPF, BCC alati                                         Početi od sistema, zatim suziti na proces, nit, događaj ili stek.
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Frekvencija uzorkovanja 
+
+Frekvencija uzorkovanja (*sampling frequency*) predstavlja broj uzoraka koje profiler prikuplja u toku jedne sekunde i izražava se u hercima (Hz). Tokom profilisanja, profiler u pravilnim vremenskim intervalima beleži trenutno stanje izvršavanja programa, odnosno funkciju ili deo koda koji se u tom trenutku izvršava. Vremenski interval između dva uzorkovanja računa se pomoću formule:
+
+$$
+T = \frac{1}{f}
+$$
+
+gde je $T$ vremenski interval između uzoraka, a $f$ frekvencija uzorkovanja. Na primer, pri frekvenciji od 100 Hz uzorkovanje se obavlja svakih 10 ms, dok se pri frekvenciji od 1000 Hz obavlja svakih 1 ms. Ukupan broj prikupljenih uzoraka tokom izvršavanja programa može se proceniti formulom:
+
+$$
+N = f \cdot t
+$$
+
+gde je $N$ ukupan broj uzoraka, $f$ frekvencija uzorkovanja, a $t$ ukupno vreme profilisanja izraženo u sekundama. Veća frekvencija omogućava detaljniji uvid u izvršavanje programa i povećava verovatnoću registrovanja kratkotrajnih funkcija, ali istovremeno može povećati dodatno opterećenje sistema (*profiling overhead*). Sa druge strane, manja frekvencija smanjuje uticaj profilisanja na performanse, ali može dovesti do propuštanja kratkotrajnih aktivnosti.
+
+Prilikom izbora frekvencije uzorkovanja potrebno je pronaći odgovarajući balans između preciznosti rezultata i opterećenja sistema. Posebno je značajan izbor frekvencije od 999 Hz umesto 1000 Hz. Pri frekvenciji od 1000 Hz uzorkovanje se obavlja u pravilnim intervalima od 1 ms, što potencijalno može dovesti do sinhronizacije sa periodičnim aktivnostima sistema, kao što su raspoređivanje niti, tajmeri i druge operacije koje se izvršavaju u pravilnim vremenskim intervalima. Takva sinhronizacija može izazvati sistematsku pristrasnost uzorkovanja (*sampling bias*), jer profiler može dosledno registrovati slična stanja izvršavanja, umesto da ravnomerno obuhvati različite faze aktivnosti programa. Korišćenjem frekvencije od 999 Hz, čiji je interval između uzoraka približno 1,001 ms, uvodi se mala razlika u odnosu na uobičajene periodične intervale, čime se može smanjiti verovatnoća sinhronizacije. Ipak, ova razlika sama po sebi ne garantuje izbegavanje pristrasnosti, već predstavlja jednostavan način da se umanji mogućnost njenog nastanka.
+
+Linux kernel definiše ograničenja frekvencije uzorkovanja (*sampling frequency*) kako bi sprečio prekomerno opterećenje procesora i sistema usled velikog broja prekida (*interrupts*). Jedan od relevantnih parametara je `kernel.perf_event_max_sample_rate`, koji određuje maksimalnu dozvoljenu frekvenciju uzorkovanja za događaje. Trenutna vrednost ovog parametra može se proveriti komandom:
+
+```bash
+sysctl kernel.perf_event_max_sample_rate
+```
+
+Vrednost parametra može se promeniti pomoću sledeće komande (uz odgovarajuće privilegije):
+
+```bash
+sudo sysctl -w kernel.perf_event_max_sample_rate=100000
+```

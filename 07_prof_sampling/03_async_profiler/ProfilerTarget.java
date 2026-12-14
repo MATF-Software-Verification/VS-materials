@@ -59,7 +59,6 @@ public class ProfilerTarget {
 
         System.out.printf("pid=%d duration=%ds%n", ProcessHandle.current().pid(),
                           seconds);
-        System.out.println("Attach async-profiler from another terminal.");
 
         Thread cpu = new Thread(ProfilerTarget::cpuWorker, "cpu-worker");
         Thread alloc = new Thread(ProfilerTarget::allocationWorker,

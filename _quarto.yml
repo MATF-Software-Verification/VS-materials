@@ -47,12 +47,12 @@ book:
         - "06_prof_instr/08_gprof/index.qmd"
         - "06_prof_instr/09_llvm_xray/index.qmd"
 
-    # - part: "Profajliranje uzorkovanjem"
-    #   chapters:
-    #     - "07_prof_sampling/index.qmd"
-    #     - "07_prof_sampling/01_perf/index.qmd"
-    #     - "07_prof_sampling/02_intel_vtune/index.qmd"
-    #     - "07_prof_sampling/03_async_profiler/index.qmd"
+    - part: "Profajliranje uzorkovanjem"
+      chapters:
+        - "07_prof_sampling/index.qmd"
+        - "07_prof_sampling/01_perf/index.qmd"
+        - "07_prof_sampling/02_intel_vtune/index.qmd"
+        - "07_prof_sampling/03_async_profiler/index.qmd"
 
     # - part: "eBPF"
     #   chapters:

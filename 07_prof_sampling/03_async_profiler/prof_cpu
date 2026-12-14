@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -u
+
+make -B
+java ProfilerTarget &
+target_pid=$!
+
+cleanup() {
+  if kill -0 "$target_pid" 2>/dev/null; then
+    kill "$target_pid" 2>/dev/null || true
+    for _ in {1..5}; do
+      kill -0 "$target_pid" 2>/dev/null || return
+      sleep 1
+    done
+    kill -KILL "$target_pid" 2>/dev/null || true
+  fi
+}
+
+trap cleanup EXIT INT TERM
+
+sleep 2
+
+set -x
+asprof -e cpu -d 30 -f async-cpu.html "$target_pid"
+

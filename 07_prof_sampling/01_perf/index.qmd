@@ -2,6 +2,12 @@
 
 [Perf](https://perf.wiki.kernel.org) je alat za profajliranje koji pruža jednostavan interfejs preko komandne linije. Perf je zasnovan na `perf_events` interfejsu koji daju novije verzije Linux kernela.
 
+Perf se na većini Linux distribucija može instalirati kroz paket `perf`. Npr., za Ubuntu:
+
+``` bash
+$ sudo apt-get install perf
+```
+
 ``` bash
 $ perf
 ```
@@ -55,7 +61,7 @@ $ perf stat -h
     -B, --big-num         print large numbers with thousands' separators
 ```
 
-Kontrola dozvola pristupa odgovarajućim događajima može se izmeniti kroz datoteku '/proc/sys/kernel/perf_event_paranoid'. Opis podešavanja je u [dokumentaciji kernela](https://www.kernel.org/doc/Documentation/sysctl/kernel.txt):
+Kontrola dozvola pristupa odgovarajućim događajima može se izmeniti kroz datoteku `/proc/sys/kernel/perf_event_paranoid`. Opis podešavanja je u [dokumentaciji kernela](https://www.kernel.org/doc/Documentation/sysctl/kernel.txt):
 
 ``` text
 perf_event_paranoid:
@@ -82,13 +88,24 @@ Dodatno, poželjno je podesiti i [`kptr_restrict`](https://docs.kernel.org/admin
 ``` text
 kptr_restrict
 
-This toggle indicates whether restrictions are placed on exposing kernel addresses via /proc and other interfaces.
+This toggle indicates whether restrictions are placed on exposing kernel 
+addresses via /proc and other interfaces.
 
-When kptr_restrict is set to 0 (the default) the address is hashed before printing. (This is the equivalent to %p.)
+When kptr_restrict is set to 0 (the default) the address is hashed before printing. 
+(This is the equivalent to %p.)
 
-When kptr_restrict is set to 1, kernel pointers printed using the %pK format specifier will be replaced with 0s unless the user has CAP_SYSLOG and effective user and group ids are equal to the real ids. This is because %pK checks are done at read() time rather than open() time, so if permissions are elevated between the open() and the read() (e.g via a setuid binary) then %pK will not leak kernel pointers to unprivileged users. Note, this is a temporary solution only. The correct long-term solution is to do the permission checks at open() time. Consider removing world read permissions from files that use %pK, and using dmesg_restrict to protect against uses of %pK in dmesg(8) if leaking kernel pointer values to unprivileged users is a concern.
+When kptr_restrict is set to 1, kernel pointers printed using the %pK format specifier 
+will be replaced with 0s unless the user has CAP_SYSLOG and effective user and group ids 
+are equal to the real ids. This is because %pK checks are done at read() time rather than 
+open() time, so if permissions are elevated between the open() and the read() (e.g via a 
+setuid binary) then %pK will not leak kernel pointers to unprivileged users. Note, this 
+is a temporary solution only. The correct long-term solution is to do the permission 
+checks at open() time. Consider removing world read permissions from files that use %pK,
+and using dmesg_restrict to protect against uses of %pK in dmesg(8) if leaking kernel 
+pointer values to unprivileged users is a concern.
 
-When kptr_restrict is set to 2, kernel pointers printed using %pK will be replaced with 0s regardless of privileges.
+When kptr_restrict is set to 2, kernel pointers printed using %pK will be replaced with 
+0s regardless of privileges.
 ```
 
 Da bismo izmenili trenutnu vrednost u datoteci `kptr_restrict`, potrebne su root privilegije:
@@ -304,14 +321,5 @@ $ cat out.perf-folded | ./flamegraph.pl > perf-kernel.svg
 
 Primer jednog vatrenog grafika:
 
-![image](images/cpu-linux-tcpsend.pdf)
+![image](images/cpu-linux-tcpsend.pdf){width=100% height=13cm}
 
-## Instalacija
-
-### Perf {#sec-instalacija-perf}
-
-Perf se na većini Linux distribucija može instalirati kroz paket `perf`. Npr., za Ubuntu:
-
-``` bash
-$ sudo apt-get install perf
-```
