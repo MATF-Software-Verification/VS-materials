@@ -1,15 +1,9 @@
-# Primer semantičke greške {#sec-primer-semantiux10dke-greux161ke}
+## Primer: Semantička greška {#sec-primer-semantiux10dke-greux161ke}
 
 Pogledajmo primer neispravne funkcije za proveru parnosti celog broja:
 
 ``` c
-int bad_even(int x) {
-    if (x % 2 == 0)
-        return 1;
-    if (x % 2 == 1)
-        return 0;
-    return 1;
-}
+{{< include 02_err_semantic/bad_even.c >}}
 ```
 
 Ovaj primer, za razliku od prethodnog ima grešku prilikom provere neparnih negativnih brojeva jer je za njih ostatak pri deljenju jednak `-1` pa nisu obuhvaćeni drugom `if` naredbom.

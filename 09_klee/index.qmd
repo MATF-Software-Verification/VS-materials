@@ -1,4 +1,4 @@
-# Simboličko izvršavanje (alat KLEE) {#sec-simboliux10dko-izvrux161avanje-alat-klee}
+# Alat KLEE {#klee}
 
 [KLEE](http://klee.github.io/) je javno dostupan alat koji se distribuira pod licencom NCSA otvorenog koda Univerziteta Ilinois. Služi za simboličko izvršavanje programa i za automatsko generisanje test primera. KLEE vrši analizu nad LLVM međureprezentacijom i koristi SMT rešavač [STP](https://stp.github.io/) za proveravanje uslova ispravnosti koje generiše. KLEE koristi nekoliko optimizacija i heuristika za poboljšavanje pokrivenosti koda prilikom simboličkog izvršavanja. KLEE se koristi i kao sastavni deo raznih platformi za razvijanje novih alata za analizu programa. KLEE ima dva cilja:
 
@@ -30,15 +30,16 @@ Ukoliko prilikom generisanja test primera za neku od putanja, KLEE pronađe test
 
 - **model**: KLEE nije mogao da ispuni kompletnu preciznost i ispituje samo deo svih stanja programa. Na primer, simboličke veličine prosleđene `malloc` funkciji nisu trenutno podržane i u takvim situacijama KLEE konkretizuje taj argument.
 
-## Instalacija
-
-### Simboličko izvršavanje {#sec-simboliux10dko-izvrux161avanje}
-
-#### KLEE {#sec-klee}
-
 KLEE se može instalirati prateći uputstva na zvaničnoj [stranici](https://klee.github.io/getting-started/). Preporučeno je koristiti Docker kontejner:
 
 ``` bash
 $ docker pull klee/klee:3.0
 $ docker run --rm -ti --ulimit='stack=-1:-1' klee/klee:3.0
 ```
+
+{{< include 01_intro/index.qmd >}}
+{{< include 02_err_semantic/index.qmd >}}
+{{< include 03_err_pointer/index.qmd >}}
+{{< include 04_libc/index.qmd >}}
+{{< include 05_heuristics/index.qmd >}}
+

@@ -7,7 +7,7 @@ date-format: "DD. MM. YYYY."
 book:
   title: "Alati za verifikaciju softvera"
   author: "Ivan Ristović"
-  date: "2026-12-14"
+  date: "2026-12-15"
   chapters:
     - index.qmd
 
@@ -59,14 +59,9 @@ book:
       chapters:
         - "08_ebpf/index.qmd"
 
-    # - part: "Simboličko izvršavanje (alat KLEE)"
-    #   chapters:
-    #     - "09_klee/index.qmd"
-    #     - "09_klee/01_intro/index.qmd"
-    #     - "09_klee/02_err_semantic/index.qmd"
-    #     - "09_klee/03_err_pointer/index.qmd"
-    #     - "09_klee/04_libc/index.qmd"
-    #     - "09_klee/05_heuristics/index.qmd"
+    - part: "Simboličko izvršavanje"
+      chapters:
+        - "09_klee/index.qmd"
 
     # - part: "Ograničena provera modela (alat CBMC)"
     #   chapters:

@@ -1,4 +1,4 @@
-# Primer greške u radu sa pokazivačima {#sec-primer-greux161ke-u-radu-sa-pokazivaux10dima}
+## Primer: Greške u radu sa pokazivačima {#sec-primer-greux161ke-u-radu-sa-pokazivaux10dima}
 
 U slučaju da postoji putanja programa na kojoj može doći do nepravilnog pristupa memorijskim lokacijama, što je čest slučaj pri radu sa pokazivačima, `KLEE` će sam prijaviti grešku i generisati ulaz na osnovu koga možemo popraviti svoj program. Primer ovakvog programa se može videti u primeru `03_err_pointer`.
 

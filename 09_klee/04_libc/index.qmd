@@ -1,4 +1,4 @@
-# Korišćenje C bibliotečkih funkcija i simboličkog okruženja {#sec-koriux161ux107enje-c-biblioteux10dkih-funkcija-i-simboliux10dkog-okruux17eenja}
+## Korišćenje C bibliotečkih funkcija i simboličkog okruženja {#sec-koriux161ux107enje-c-biblioteux10dkih-funkcija-i-simboliux10dkog-okruux17eenja}
 
 Kada se KLEE koristi nad programom koji poziva C bibliotečke funkcije, potrebno je navesti opcije `--libc=uclibc --posix-runtime`. One omogućavaju ispravno linkovanje i rad sa simboličkim okruženjem. Opcija `--allow-external-sym-calls` dozvoljava pozivanje spoljnih funkcija sa simboličkim vrednostima.
 
@@ -16,7 +16,7 @@ Dodatne opcije za rad sa simboličkim okruženjem:
 
 Korisna je i opcija `--optimize`, koja uklanja mrtav kod tokom istraživanja putanja i može da ubrza izvršavanje. Svaki poziv eksterne funkcije usložnjava pronalaženje putanja i generisanje test primera.
 
-## Primer sa simboličkim argumentom komandne linije {#sec-primer-sa-simboliux10dkim-argumentom-komandne-linije}
+## Primer: Simbolički argumenti komandne linije {#sec-primer-sa-simboliux10dkim-argumentom-komandne-linije}
 
 Primer `04_libc` sadrži program za validaciju lozinke jednog sistema koja se zadaje kao argument komandne linije i za koju jedino znamo da je maksimalne dužine `100`. Pretpostaviti da postoji samo jedna valjana kombinacija za lozinku. Zadatak je pronaći lozinku bez rešavanja zadatih jednačina koje su postavljene u programu.
 

@@ -1,4 +1,4 @@
-# KLEE heuristike {#sec-klee-heuristike}
+## KLEE heuristike pretrage {#sec-klee-heuristike}
 
 KLEE je primenjen na svih 89 programa u verziji 6.10 paketa GNU Coreutils, koji obuhvata oko 80,000 linija koda biblioteka i 61,000 linija iz konkretnih programa. Ti programi interaguju sa okruženjem da bi omogućili različite funkcionalnosti, kao što je manipulisanje sistemom datoteka (npr. `ls`, `dd`, `chmod`), prikazivanje i konfigurisanje svojstava sistema (npr. `hostname`, `logname`, `printenv`), kontrolu poziva komandi (npr. `nohup`, `nice`, `env`), obrada tekstualnih datoteka (npr. `sort`, `od`, `patch`), itd.
 

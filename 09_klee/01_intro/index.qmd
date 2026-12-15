@@ -1,24 +1,9 @@
-# Primer upotrebe KLEE alata {#sec-primer-upotrebe-klee-alata}
+## Primer: Parni brojevi {#sec-primer-upotrebe-klee-alata}
 
 Naredni primer (`01_intro`) će nas sprovesti kroz osnovne korake pripreme izvornog koda za korišćenje alata. Razmotrimo kratak program u kome se testira funkcija koja proverava da li je učitan ceo broj paran:
 
 ``` c
-#include <stdio.h>
-
-int even(int x) {
-    if (x % 2 == 0)
-        return 1;
-    if (x % 2)
-        return 0;
-    return 1;
-}
-
-int main(int argc, char *argv[]) {
-    int x;
-    scanf("%d", &x);
-    printf("%d", even(x));
-    return 0;
-}
+{{< include 01_intro/even.c >}}
 ```
 
 Možemo primetiti da je poslednja naredba u definiciji funkcije `even` nedostižna, odnosno da će se uvek izvršiti prvi ili drugi `return` u funkciji.
@@ -44,23 +29,7 @@ Opciono: primetili smo da je poslednja linija funkcije `even` nedostižna, ali t
 **Napomena:** Korišćenje funkcije `klee_assert` zahteva uključivanje zaglavlja `assert.h`.
 
 ``` c
-#include <assert.h>
-#include <klee/klee.h>
-
-int even(int x) {
-    if (x % 2 == 0)
-        return 1;
-    if (x % 2)
-        return 0;
-    klee_assert(0);
-    return 1;
-}
-
-int main(int argc, char* argv[]) {
-    int x;
-    klee_make_symbolic(&x, sizeof(x), "x");
-    return even(x);
-}
+{{< include 01_intro/even_sym.c >}}
 ```
 
 Pomoću Clang kompilatora generišemo LLVM bitkod koji će biti ulaz za KLEE (Clang će kreirati datoteku sa nazivom `even.bc`):
@@ -170,6 +139,6 @@ $ kcachegrind klee-last/run.istats
 
 Izborom `CoveredInstructions` ili `UncoveredInstructions` i izborom kartice `Source Code` možemo tačno videti koje linije jesu, odnosno nisu pokrivene test primerima.
 
-![image](images/kcache_coverage.png)
+![image](01_intro/images/kcache_coverage.png)
 
 Primetimo da su brojevi koje sada vidimo daleko veći od brojeva koje je prikazao `klee-stats`. Razlog je to što gcov razmatra samo linije u jednoj datoteci, a ne u celoj aplikaciji, dok sa KCachegrind-om možemo čitati izlaz gcov-a o pokrivenosti koda i ispratiti koje su linije pokrivene, a koje ne.
