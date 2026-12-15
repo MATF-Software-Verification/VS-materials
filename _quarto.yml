@@ -68,11 +68,11 @@ book:
         - "10_cbmc/intro.qmd"
         - "10_cbmc/index.qmd"
 
-    # - part: "Clang alati za analizu C/C++ programa"
-    #   chapters:
-    #     - "11_clang/index.qmd"
-    #     - "11_clang/01_static_analyzer/index.qmd"
-    #     - "11_clang/02_sanitizers/index.qmd"
+    - part: "Clang alati za statičku analizu"
+      chapters:
+        - "11_clang/index.qmd"
+        - "11_clang/01_static_analyzer/index.qmd"
+        - "11_clang/02_sanitizers/index.qmd"
 
     # - part: "Jezici za programiranje i formalnu verifikaciju (Dafny)"
     #   chapters:

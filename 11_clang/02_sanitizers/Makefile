@@ -1,7 +1,8 @@
 CC=clang
 CFLAGS=-Wall -Wextra -O0 -g -fno-omit-frame-pointer
 TSANFLAGS=-Wall -Wextra -O1 -g -fno-omit-frame-pointer -fsanitize=thread -pthread
-TARGETS=asan_bad.out asan_fixed.out ubsan_bad.out ubsan_fixed.out lsan_bad.out lsan_fixed.out tsan_bad.out tsan_fixed.out
+MSANFLAGS = -g -O1 -fsanitize=memory -fno-omit-frame-pointer
+TARGETS=asan_bad.out asan_fixed.out ubsan_bad.out ubsan_fixed.out lsan_bad.out lsan_fixed.out tsan_bad.out tsan_fixed.out msan_bad.out msan_fixed.out
 
 .PHONY: all clean
 
@@ -30,6 +31,12 @@ tsan_bad.out: 04_tsan_data_race.c
 
 tsan_fixed.out: 04_tsan_data_race_fixed.c
 	$(CC) $(TSANFLAGS) $< -o $@
+
+msan_bad.out: 05_msan_memory.c
+	$(CC) $(MSANFLAGS) $< -o $@
+
+msan_fixed.out: 05_msan_memory_fixed.c
+	$(CC) $(MSANFLAGS) $< -o $@
 
 clean:
 	rm -f $(TARGETS)

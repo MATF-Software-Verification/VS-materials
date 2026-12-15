@@ -1,4 +1,4 @@
-# Clang alati za analizu C/C++ programa {#sec-clang-alati-za-analizu-c-cpp-programa}
+# Pregled Clang alata {#sec-clang-alati-za-analizu-c-cpp-programa}
 
 [Clang](https://clang.llvm.org/) nije samo prevodilac. U ovom poglavlju koristimo nekoliko alata iz Clang/LLVM ekosistema koji pokrivaju različite oblike analize C i C++ programa:
 
@@ -26,12 +26,6 @@ Ove tehnike se dopunjuju. Statički analizator i `clang-tidy` mogu pronaći gre�
   Sanitizeri                  Greške koje se vide tokom konkretnog izvršavanja: memorija, nedefinisano ponašanje, curenje memorije i trke za podacima.   Prvi relevantan okvir steka, vrstu greške i ulaz koji je grešku izazvao.
   -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## Instalacija
-
-### Clang alati {#sec-instalacija-clang-alati}
-
-#### Clang {#sec-clang}
-
 [Clang](https://clang.llvm.org/docs/UsersManual.html) se na većini Linux distribucija može instalirati kroz paket `clang`. Npr., za Ubuntu:
 
 ``` bash
@@ -42,4 +36,5 @@ $ sudo apt-get install clang
 
 Sanitizer primeri u Clang poglavlju koriste Clang runtime biblioteke. Na većini Linux distribucija dolaze uz paket `clang`. Ako povezivanje ne uspe za neku `-fsanitize` opciju, instalirati i paket koji distribucija koristi za LLVM runtime biblioteke. Taj paket se često zove `compiler-rt`; na Debian/Ubuntu sistemima naziv često počinje sa `libclang-rt`.
 
-**Napomena za alat scan-build iz clang-tools skupa alata**: Korisnici Windows operativnog sistema treba da instaliraju Perl kako bi scan-build alat funkcionisao. Na Windows sistemima scan-build se isporučuje kao Batch skript `scan-build.bat`. Više informacija o specifičnostima za Windows OS u kontekstu korišćenja scan-build alata je moguće naći u [scan-build priručniku](https://clang-analyzer.llvm.org/scan-build.html).
+**Napomena za alat scan-build**: Korisnici Windows operativnog sistema treba da instaliraju Perl kako bi scan-build alat funkcionisao. Na Windows sistemima scan-build se isporučuje kao Batch skript `scan-build.bat`. Više informacija o specifičnostima za Windows OS u kontekstu korišćenja scan-build alata je moguće naći u [scan-build priručniku](https://clang-analyzer.llvm.org/scan-build.html).
+

@@ -139,7 +139,6 @@ Izbor provera treba držati usko vezan za cilj. Za traženje bug-ova korisne su 
 U direktorijumu `examples_individual` ovog poglavlja nalaze se pojedinačne izvorne datoteke koje se mogu analizirati. Primeri se pokreću pomoću skripte `analyze`, dostupne u istom direktorijumu:
 
 ``` bash
-$ cd 11_clang/01_static_analyzer/examples_individual
 $ ./analyze 01_struct_access.c core,security,alpha -v
 ```
 
