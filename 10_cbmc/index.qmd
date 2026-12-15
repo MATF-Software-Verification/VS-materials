@@ -1,97 +1,10 @@
-# Ograničena provera modela (alat CBMC) {#sec-ograniux10dena-provera-modela-alat-cbmc}
-
-Provera modela je tehnika verifikacije softvera kojom se određuju sve moguće putanje kroz program i čuvaju u vidu konačnog automata. Zatim se prati svaka putanja i vrše se provere. Većina alata otkriva osnovne greške: deljenje nulom, mrtve petlje, trku za podacima itd.
-
-Kod provere modela, program koji treba da se verifikuje je modelovan u vidu konačnog automata i specifikacija je zadata temporalnom logikom. Glavna ideja ograničene provere modela (engl. *bounded model checking*) jeste da pronađe kontraprimer u izvršavanjima čija je dužina ograničena celim brojem `k`. Ako greška nije prijavljena, možemo povećavati `k` sve dok greška ne bude nađena, problem više ne može da se prati ili se dostigne neko drugo ranije definisano gornje ograničenje modela. Problem provere modela se efikasno može svesti na problem zadovoljivosti iskazne logike i kao takav može biti rešen SAT rešavačem. Moderni SAT rešavači rešavaju probleme i sa više stotina hiljada promenljivih.
-
-Ograničena provera modela ima dve karakteristike:
-
-- korisnik obezbeđuje ograničenje broja ciklusa koje treba istražiti, samim tim tehnika je nepotpuna ako je ograničenje nedovoljno visoko
-
-- koristi SAT tehnike.
-
-Proverom modela automatski se pronalaze sve putanje koje se mogu izvršiti i čuvaju u internom modelu. Zatim se izvršava svaka putanja internog modela i proverava pojavljuju li se osnovne greške i da li su ispunjena svojstva modela. Svojstva modela se mogu zadati temporalnom logikom. Neki od operatora temporalne logike, za iskaze `p` i `q`:
-
-- `Fp` - `p` važi neko vreme u budućnosti
-
-- `Gp` - `p` važi uvek u budućnosti
-
-- `Xp` - `p` važi sledeći put
-
-- `p` $\cup$ `q` - `p` važi dok `q` važi
-
-Primer upotrebe operatora bi mogao da bude: Automobil ne kreće dok je menjač u poziciji *Parking*.
-
-``` text
-(~start) U gear_park
-```
-
-## Primer sa mikrotalasnom rernom {#sec-primer-sa-mikrotalasnom-rernom}
-
-Uzmimo primer programa koji simulira rad mikrotalasne rerne. Svojstva koja moraju biti ispunjena:
-
-- ako su vrata zatvorena, mogu biti otvorena.
-
-- ako su vrata otvorena, mogu buti zatvorena.
-
-- ako je grejač isključen, može biti uključen, ali samo ako su vrata zatvorena.
-
-- ako je grejač uključen, može biti isključen.
-
-Ove zahteve možemo predstaviti programom:
-
-``` java
-public class Microwave {
-    boolean doorOpen = false;
-    boolean heatOn = false;
-
-    public Microwave() {}
-
-    public void openDoor() {
-        if (!doorOpen) doorOpen = true;
-    }
- 
-    public void closeDoor() {
-        if (doorOpen) doorOpen = false;
-    }
-
-    public void turnHeatOn() {
-        if (!heatOn && !orOpen) heatOn = true;
-    }
-
-    public void turnHeatOff() {
-        if (heatOn) heatOn = false;
-    }
-}
-```
-
-Program dozvoljava otvaranje i zatvaranje vrata kao i paljenje i gašenje grejača. Kao zaštitno svojstvo, postoji provera da li su vrata zatvorena pre nego što se grejač uključi, inače ga neće uključiti. Kreirajmo konačni automat za ove funkcionalnosti:
-
-![image](images/automata1.png)
-
-Dijagram na slici prikazuje kako se stanje program menja, tj. vrednosti promenljivih `doorOpen` i `heatOn`. Sastavimo kompletan dijagram:
-
-![image](images/automata2.png)
-
-Na slici vidimo četiri stanja sa različitim vrednostima dve logičke promenljive u obliku krugova. Sistem može menjati stanje korišćenjem nekog od metoda klase. Imamo opasno stanje `S2` u kom su vrata otvorena i grejač uključen. U ovo stanje nije moguće doći pozivom metode `turnHeatOn()` iz stanja S3 jer je metoda tako napisana da ne uključuje grejač ako su vrata otvorena. Ipak, sistem može doći u sporno stanje `S2`, tako što prvo dođe u stanje `S1` i zatim pozove metod `doorOpen()` dok je grejač već uključen. Ta putanja možda nije uočljiva iz koda ili sa prvog automata. Međutim, postaje jasno vidljiva kada se napravi dijagram svih stanja.
-
-Kada se kreira model programa i lista svojstava, moguće je ispratiti svaku moguću putanju i proveriti ispravnost svih svojstava.
-
-U slučaju da promenljive programa mogu uzeti više vrednosti, bilo bi mnogo više stanja u modelu. Tada se koristi mnogo više memorije, pa možda i sva memorija na računaru. Ova pojava se zove eksplozija prostora stanja i to je i dalje aktivan problem za proveru modela.
-
-Neki od alata za proveru modela shodno programskom jeziku:
-
-- Java: NASA\'s PathFinder, BANDERA, CBMC, DBRover
-
-- C/C++: BLAST, CBMC, PCAchecker, DBRover, DSVerifier, ESBMC, SATABS
-
-## CBMC {#sec-cbmc}
+# Alat CBMC {#sec-cbmc}
 
 Alat [CBMC](https://www.cprover.org/cbmc/), kao i kompajleri, traži `.c` datoteku kao argument komandne linije. Prevodi program i objedinjuje ga sa definicijama drugih funkcija iz više `.c` datoteka, poput linkera. Ipak, umesto da proizvede izvršivu verziju programa, CBMC sprovodi simboličko izvršavanje programa.
 
 ![image](images/cbmc.png)
 
-### Primer sa argumentima komandne linije {#sec-primer-sa-argumentima-komandne-linije}
+## Primer sa argumentima komandne linije {#sec-primer-sa-argumentima-komandne-linije}
 
 Kao primer, razmotrimo program `01_file1.c`:
 
@@ -244,18 +157,12 @@ VERIFICATION FAILED
 
 U ovom primeru, ako je `argc == 1` dogodiće se prekoračenje granica niza `argv`. Ako dodamo proveru uslova da je `argc >= 3`, greška je otklonjena i CBMC-ov izveštaj dokazuje da su sva svojstva zadovoljena.
 
-### Primer odvojenog testiranja funkcija {#sec-primer-odvojenog-testiranja-funkcija}
+## Primer odvojenog testiranja funkcija {#sec-primer-odvojenog-testiranja-funkcija}
 
 CBMC je pisan sa namerom da se koristi i za ugrađen softver, a takvi programi obično imaju drugačije ulazne tačke od `main` funkcije. Pored toga CBMC je koristan za verifikaciju modula programa, poput ovog primera.
 
 ``` c
-int array[10];
-
-int sum() {
-    unsigned i, sum = 0;
-    for (i = 0; i < 10; i++)
-        sum += array[i];
-}
+{{< include ./examples/02_file2.c >}}
 ```
 
 Potrebno je CBMC-u da naglasimo koja je ulazna tačka, a to je ovde funkcija `sum`. Pozivamo CBMC sa sledećim opcijama:
@@ -272,26 +179,10 @@ Svaka druga petlja (`for`, `do-while`) biće prezapisana u `while` petlju.
 
 Treba znati da su globalne promenljive inicijalizovane pre izvršavanja date funkcije, što može dovesti do drugačijih stanja od onih prilikom realnog izvršavanja funkcije. CBMC ne pokušava da odredi preduslove za argumente funkcije.
 
-### Primer neuspelog odmotavanja petlji {#sec-primer-neuspelog-odmotavanja-petlji}
+## Primer neuspelog odmotavanja petlji {#sec-primer-neuspelog-odmotavanja-petlji}
 
 ``` c
-int binsearch(int x) {
-    int a[16];
-    signed low = 0, high = 16;
-
-    while (low < high) {
-        signed middle = low + ((high - low) >> 1);
-
-        if (a[middle] < x)
-            high = middle;
-        else if (a[middle] > x)
-            low = middle + 1;
-        else // a[middle] == x
-            return middle;
-    }
-
-    return -1;
-}
+{{< include ./examples/03_binsearch.c >}}
 ```
 
 Pokrenimo CBMC:
@@ -319,7 +210,7 @@ $ cbmc 03_binsearch.c --function binsearch --unwind 5 --unwinding-assertions  --
 VERIFICATION FAILED
 ```
 
-### Primer sa neograničenim petljama {#sec-primer-sa-neograniux10denim-petljama}
+## Primer sa neograničenim petljama {#sec-primer-sa-neograniux10denim-petljama}
 
 CBMC se može primeniti i na program sa neograničenim petljama. U takvim situacijama, CBMC služi samo za traženje grešaka i ne pokušava da pronađe sve. Program `04_lock-example.c` je primer programa sa svojstvom koje je korisnik definisao, navodeći `assert` naredbe u kodu.
 
@@ -405,36 +296,13 @@ Shvatamo da se u toj jednoj iteraciji naše petlje dogodilo da je izvršena lini
 Pogledajmo primer `05_loop1.c`
 
 ``` c
-int main(int argc, char **argv) {
-    int i = 1;
-    while (i < 5) {
-        i = i + 1;
-    }
-    return 0;
-}
+{{< include examples/05_loop1.c >}}
 ```
 
 Ovo bi bio primer programa u kome je dovoljno da imamo 5 odmotavanja petlje. Transformisan program bez petlje izgleda ovako: `05_loop1_unwinded.c`
 
 ``` c
-#include <assert.h>
-
-int main(int argc, char **argv) {
-    int i = 1;
-    if (i < 5) {
-        i = i + 1;
-        if (i < 5) {
-            i = i + 1;
-            if (i < 5) {
-                i = i + 1;
-                if (i < 5) {
-                    i = i + 1;
-                    assert(!(i < 5));
-                }
-            }
-        }
-    }
-}
+{{< include examples/05_loop1_unwinded.c >}}
 ```
 
 Program odgovara toku izvršavanja petlje sa 4 iteracije, a uslov ostanka u petlji se 5 puta proverava. Odgovara pozivu:
@@ -446,18 +314,7 @@ $ cbmc 05_loop1.c  --unwind 5 --unwinding-assertions
  Za svaki manji broj odmotavanja, manji od 5, prijavio bi nedovoljno odmotavanje. Transformisan kod za 3 odmotavanja bi izgledao ovako: `05_loop1_unwinded_insufficently.c`
 
 ``` c
-#include <assert.h>
-
-int main(int argc, char **argv) {
-    int i = 1;
-    if (i < 5) {
-        i = i + 1;
-        if (i < 5) {
-            i = i + 1;
-            assert(!(i < 5));
-        }
-    }
-}
+{{< include examples/05_loop1_unwinded_insufficently.c >}}
 ```
 
 Odgovara pozivu:
@@ -469,63 +326,23 @@ $ cbmc 05_loop1.c  --unwind 2 --unwinding-assertions
 Ukoliko ograničimo odmotavanje petlje, i pri tom ne navedemo opciju `--unwinding-assertions`, posle određenog broja iteracija pretpostaviće se da više ne važi uslov ostanka u petlji i nastaviće se dalje. Dakle, sve preostale putanje kroz petlju biće ignorisane.
 
 ``` c
-#include <assert.h>
-
-int main(int argc, char **argv) {
-    int i = 1;
-    if (i < 5) {
-        i = i + 1;
-        if (i < 5) {
-            i = i + 1;
-            assume(!(i < 5));
-        }
-    }
-}
+{{< include examples/05_loop1_unwinded_assert.c >}}
 ```
 
 U mnogim slučajevima CBMC može da automatski odredi gornju granicu iteracija petlje, pa i u slučajevima kada broj odmotavanja petlje nije konstanta. Primer `06_loop2.c` to prikazuje:
 
 ``` c
-#include <assert.h>
-
-_Bool f(int i) { return (i + 1) % 23 == 0; }
-
-int main() {
-    int i;
-    for (i = 0; i < 100; i++) {
-        if (f(i))
-            break;
-    }
-
-    assert(i < 100);
-}
+{{< include examples/06_loop2.c >}}
 ```
 
 `while` petlja ima očigledno gornje ograničenje za broj iteracija, ali iz petlje se može i ranije izaći u zavisnosti od povratne vrednosti funkcije `f()`. CBMC može automatski da odmota petlju do završetka. To automatsko detektovanje granice odmotavanja petlji može biti neuspešno ukoliko broj iteracija petlje zavisi od podataka. Takođe, broj iteracija može biti prevelik ili neograničen. U tim slučajevima je bolje koristiti opciju komandne linije `--unwind B`, gde `B` označava broj provera uslova ostanka u petlji, odnosno skokova na početak. Tada se telo petlje izvršava `B-1` put.
 
-### Zadavanje ograničenja odmotavanja za pojedinačne petlje {#sec-zadavanje-ograniux10denja-odmotavanja-za-pojedinaux10dne-petlje}
+## Zadavanje ograničenja odmotavanja za pojedinačne petlje {#sec-zadavanje-ograniux10denja-odmotavanja-za-pojedinaux10dne-petlje}
 
 Upotrebom opcije `--unwind` ograničenje za odmotavanje se namešta globalno, za sve petlje u programu. Pogledajmo primer `07_loop3.c`:
 
 ``` c
-#include <assert.h>
-
-_Bool f(int i) { return (i + 1) % 23 == 0; }
-
-int main() {
-    int i;
-    for (i = 0; i < 100; i++) {
-        if (f(i))
-            break;
-    }
-
-    for (i = 0; i < 100; i++) {
-        if (f(i * 2))
-            break;
-    }
-
-    assert(i < 100);
-}
+{{< include ./examples/07_loop3.c >}}
 ```
 
 Da bismo zadali ograničenje posebno za svaku petlju, prvo pokrenimo program sa opcijom `--show-loops` da bismo dobili listu svih petlji u programu i njihove identifikatore.
@@ -600,22 +417,12 @@ Runtime decision procedure: 0.00124571s
 VERIFICATION FAILED
 ```
 
-### Odsecanje petlji {#sec-odsecanje-petlji}
+## Odsecanje petlji {#sec-odsecanje-petlji}
 
 U nekim slučajevima je poželjno da odsečemo veoma duboke petlje u cilju dostizanja koda koji dolazi posle petlje. Pogledajmo primer `08_loop4.c`:
 
 ``` c
-#include <assert.h>
-#include <stdio.h>
-
-int main() {
-    int i;
-    for (i = 0; i < 10000; i++) {
-        printf("i = %d\n", i);
-    }
-
-    assert(0);
-}
+{{< include ./examples/08_loop4.c >}}
 ```
 
 U ovom primeru za malo ograničenje odmotavanja petlje provera posle petlje neće biti izvršena. Ako se smatra da neka petlja nije bitna za kod koji sledi posle nje, možemo koristiti opciju `--partial-loops`. Ova opcija dozvoljava da se delimično izvrše putanje kroz petlju i time i za mala ograničenja odmotavanja pronalazi kontraprimer za proveru koja se izvršava posle petlje.
@@ -634,11 +441,11 @@ $ cbmc 08_loop4.c  --unwind 10
 
 se ne dolazi do provere `assert` i ne detektuje se greška. Potrebno je da se petlja razmota 10001 put, da bi se stiglo do ostatka programa.
 
-### Odmotavanje zasnovano na dubini (Depth-based Unwinding) {#sec-odmotavanje-zasnovano-na-dubini-depth-based-unwinding}
+## Odmotavanje zasnovano na dubini (Depth-based Unwinding) {#sec-odmotavanje-zasnovano-na-dubini-depth-based-unwinding}
 
 Ograničenje za broj odmotavanja petlje nekada nije dovoljno. U situacijama kada je teško kontrolisati veličinu generisane formule samo opcijom `--unwind`, opcijom `--depth D` zadajemo da je odmotavanje petlje ograničeno brojem instrukcija koje su izvršene na toj putanji, bez obzira na redni broj iteracije petlje. CBMC koristi broj instrukcija u grafu kontrole toka (*eng. control flow graph*), a ne broj instrukcija u izvornom kodu.
 
-### Dekompozicija koraka analize {#sec-dekompozicija-koraka-analize}
+## Dekompozicija koraka analize {#sec-dekompozicija-koraka-analize}
 
 Instrumentacija:
 
@@ -670,7 +477,7 @@ Verify:
 $ cbmc 09_abs.c --function abs --signed-overflow-check
 ```
 
-### Uprošćavanje verifikacione formule {#sec-uproux161ux107avanje-verifikacione-formule}
+## Uprošćavanje verifikacione formule {#sec-uproux161ux107avanje-verifikacione-formule}
 
 ``` bash
 $ cbmc 10_escapefunction.c --function escape --pointer-check --bounds-check \
@@ -688,7 +495,7 @@ $ cbmc 11_escapefunctionharness.c --pointer-check --bounds-check \
 
 Probati sa različitim ograničenjem za odmotavanje. Uočiti greške i ispraviti ih. Zatim povećati ograničenje radi pretrage drugih grešaka (`>20`).
 
-### Binarna reprezentacija grafa kontrole toka {#sec-binarna-reprezentacija-grafa-kontrole-toka}
+## Binarna reprezentacija grafa kontrole toka {#sec-binarna-reprezentacija-grafa-kontrole-toka}
 
 `goto-cc` je CBMC-ova zamena za kompajler i linker, (`goto-cl` verzija za MS VisualStudio). Komandom
 
@@ -722,7 +529,7 @@ ili:
 $ cbmc simple.goto
 ```
 
-### Modelovanje problema {#sec-modelovanje-problema}
+## Modelovanje problema {#sec-modelovanje-problema}
 
 CBMC obezbeđuje primitive koje nisu pisane na jeziku C, a koje modeluju nedeterminističke funkcije, tj. funkcije koje mogu uzastopno vratiti mnogo različitih vrednosti. Upotreba:
 
@@ -760,7 +567,7 @@ U primeru `05_assume.c`, ne postoji izračunavanje za koje istovremeno može bit
 
 U primeru `06_postcondition.c`, CBMC ne prijavljuje grešku iako za `N = -1` i `x = 0` ne bi važio uslov. To se događa jer `N` i `x` nisu inicijalizovane i CBMC pretpostavlja da su im vrednosti `0`. Da bismo uklonili tu pretpostavku moramo dodati nedeterminističke vrednosti za `N` i `x`.
 
-### Višenitni programi {#sec-viux161enitni-programi}
+## Višenitni programi {#sec-viux161enitni-programi}
 
 U primeru `10_increment.c`, kontraprimer koji nam CBMC prijavljuje nam govori da je `x` dva puta postavljeno na 1. Problem je u pristupu kritičnoj sekciji od strane obe niti. Ograđivanjem kritične sekcije `mutex`-om rešavamo taj problem.
 
@@ -787,14 +594,3 @@ Opcija komandne linije `--unwind 7` utiče na međusobno isključenje niti, jer
 
 Uveriti se da i `producer` i `consumer` nit završavaju i da su svi podaci iz `data_source` obrađeni od strane niti `consumer`. Biće potrebno modifikovati kod da bi se ovo ostvarilo. Savet je da se koriste CBMC-ove korisničke specifikacije.
 
-## Instalacija
-
-### Provera modela {#sec-instalacija-cbmc-provera-modela}
-
-#### CBMC {#sec-instalacija-cbmc}
-
-[CBMC](https://www.cprover.org/cbmc/) se na većini Linux distribucija može instalirati kroz paket `cbmc`. Npr., za Ubuntu:
-
-``` bash
-$ sudo apt-get install cbmc
-```

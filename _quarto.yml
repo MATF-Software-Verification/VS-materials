@@ -63,9 +63,10 @@ book:
       chapters:
         - "09_klee/index.qmd"
 
-    # - part: "Ograničena provera modela (alat CBMC)"
-    #   chapters:
-    #     - "10_cbmc/index.qmd"
+    - part: "Ograničena provera modela"
+      chapters:
+        - "10_cbmc/intro.qmd"
+        - "10_cbmc/index.qmd"
 
     # - part: "Clang alati za analizu C/C++ programa"
     #   chapters:

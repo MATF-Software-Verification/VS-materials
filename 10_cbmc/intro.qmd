@@ -1,0 +1,87 @@
+# Osnove {#sec-ograniux10dena-provera-modela-alat-cbmc}
+
+Provera modela je tehnika verifikacije softvera kojom se određuju sve moguće putanje kroz program i čuvaju u vidu konačnog automata. Zatim se prati svaka putanja i vrše se provere. Većina alata otkriva osnovne greške: deljenje nulom, mrtve petlje, trku za podacima itd.
+
+Kod provere modela, program koji treba da se verifikuje je modelovan u vidu konačnog automata i specifikacija je zadata temporalnom logikom. Glavna ideja ograničene provere modela (engl. *bounded model checking*) jeste da pronađe kontraprimer u izvršavanjima čija je dužina ograničena celim brojem `k`. Ako greška nije prijavljena, možemo povećavati `k` sve dok greška ne bude nađena, problem više ne može da se prati ili se dostigne neko drugo ranije definisano gornje ograničenje modela. Problem provere modela se efikasno može svesti na problem zadovoljivosti iskazne logike i kao takav može biti rešen SAT rešavačem. Moderni SAT rešavači rešavaju probleme i sa više stotina hiljada promenljivih.
+
+Ograničena provera modela ima dve karakteristike:
+
+- korisnik obezbeđuje ograničenje broja ciklusa koje treba istražiti, samim tim tehnika je nepotpuna ako je ograničenje nedovoljno visoko
+
+- koristi SAT tehnike.
+
+Proverom modela automatski se pronalaze sve putanje koje se mogu izvršiti i čuvaju u internom modelu. Zatim se izvršava svaka putanja internog modela i proverava pojavljuju li se osnovne greške i da li su ispunjena svojstva modela. Svojstva modela se mogu zadati temporalnom logikom. Neki od operatora temporalne logike, za iskaze `p` i `q`:
+
+- `Fp` - `p` važi neko vreme u budućnosti
+
+- `Gp` - `p` važi uvek u budućnosti
+
+- `Xp` - `p` važi sledeći put
+
+- `p` $\cup$ `q` - `p` važi dok `q` važi
+
+Primer upotrebe operatora bi mogao da bude: Automobil ne kreće dok je menjač u poziciji *Parking*.
+
+``` text
+(~start) U gear_park
+```
+
+## Primer: Mikrotalasna rerna {#sec-primer-sa-mikrotalasnom-rernom}
+
+Uzmimo primer programa koji simulira rad mikrotalasne rerne. Svojstva koja moraju biti ispunjena:
+
+- ako su vrata zatvorena, mogu biti otvorena.
+
+- ako su vrata otvorena, mogu buti zatvorena.
+
+- ako je grejač isključen, može biti uključen, ali samo ako su vrata zatvorena.
+
+- ako je grejač uključen, može biti isključen.
+
+Ove zahteve možemo predstaviti programom:
+
+``` java
+public class Microwave {
+    boolean doorOpen = false;
+    boolean heatOn = false;
+
+    public Microwave() {}
+
+    public void openDoor() {
+        if (!doorOpen) doorOpen = true;
+    }
+ 
+    public void closeDoor() {
+        if (doorOpen) doorOpen = false;
+    }
+
+    public void turnHeatOn() {
+        if (!heatOn && !orOpen) heatOn = true;
+    }
+
+    public void turnHeatOff() {
+        if (heatOn) heatOn = false;
+    }
+}
+```
+
+Program dozvoljava otvaranje i zatvaranje vrata kao i paljenje i gašenje grejača. Kao zaštitno svojstvo, postoji provera da li su vrata zatvorena pre nego što se grejač uključi, inače ga neće uključiti. Kreirajmo konačni automat za ove funkcionalnosti:
+
+![image](images/automata1.png)
+
+Dijagram na slici prikazuje kako se stanje program menja, tj. vrednosti promenljivih `doorOpen` i `heatOn`. Sastavimo kompletan dijagram:
+
+![image](images/automata2.png)
+
+Na slici vidimo četiri stanja sa različitim vrednostima dve logičke promenljive u obliku krugova. Sistem može menjati stanje korišćenjem nekog od metoda klase. Imamo opasno stanje `S2` u kom su vrata otvorena i grejač uključen. U ovo stanje nije moguće doći pozivom metode `turnHeatOn()` iz stanja S3 jer je metoda tako napisana da ne uključuje grejač ako su vrata otvorena. Ipak, sistem može doći u sporno stanje `S2`, tako što prvo dođe u stanje `S1` i zatim pozove metod `doorOpen()` dok je grejač već uključen. Ta putanja možda nije uočljiva iz koda ili sa prvog automata. Međutim, postaje jasno vidljiva kada se napravi dijagram svih stanja.
+
+Kada se kreira model programa i lista svojstava, moguće je ispratiti svaku moguću putanju i proveriti ispravnost svih svojstava.
+
+U slučaju da promenljive programa mogu uzeti više vrednosti, bilo bi mnogo više stanja u modelu. Tada se koristi mnogo više memorije, pa možda i sva memorija na računaru. Ova pojava se zove eksplozija prostora stanja i to je i dalje aktivan problem za proveru modela.
+
+Neki od alata za proveru modela shodno programskom jeziku:
+
+- Java: NASA\'s PathFinder, BANDERA, CBMC, DBRover
+
+- C/C++: BLAST, CBMC, PCAchecker, DBRover, DSVerifier, ESBMC, SATABS
+
