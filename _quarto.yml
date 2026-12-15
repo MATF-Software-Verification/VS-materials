@@ -74,11 +74,9 @@ book:
         - "11_clang/01_static_analyzer/index.qmd"
         - "11_clang/02_sanitizers/index.qmd"
 
-    # - part: "Jezici za programiranje i formalnu verifikaciju (Dafny)"
-    #   chapters:
-    #     - "12_dafny/index.qmd"
-    #     - "12_dafny/01_factorial/index.qmd"
-    #     - "12_dafny/03_maximum/index.qmd"
+    - part: "Jezici za programiranje i formalnu verifikaciju"
+      chapters:
+        - "12_dafny/index.qmd"
 
 
 format:

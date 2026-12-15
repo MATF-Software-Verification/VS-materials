@@ -1,6 +1,8 @@
-# Jezici za programiranje i formalnu verifikaciju (Dafny) {#sec-jezici-za-programiranje-i-formalnu-verifikaciju-dafny}
+# Dafny {#sec-jezici-za-programiranje-i-formalnu-verifikaciju-dafny}
 
 [Dafny](https://dafny.org/) je programski jezik sa podrškom za pisanje specifikacija i formalno verifikovanje programa, opremljen statičkim verifikatorom programa. Uklapanjem sofisticiranog automatizovanog rezonovanja sa poznatim programerskim idiomima i alatima, Dafny omogućava programerima da pišu kod koji se može formalno verifikovati uzimajući u obzir navedene specifikacije. Dafny programe je moguće prevesti u C#, Java, JavaScript i Go, i tako integrisati Dafny u postojeće projekte.
+
+Uputstvo za installaciju Dafny jezika se može naći unutar [Dafny repozitorijuma](https://github.com/dafny-lang/dafny/wiki/INSTALL).
 
 ## Pisanje Dafny programa {#sec-pisanje-dafny-programa}
 
@@ -214,10 +216,6 @@ Izrazi u Dafny jeziku su slični izrazima u C sintaksi, sa malim izmenama/dodaci
 
   - `[``..``]` (sečenje sekvence, npr. `S``[``1..10``]`, desni kraj se ne uključuje)
 
-## Instalacija
 
-### Jezici za programiranje i formalnu verifikaciju {#sec-jezici-za-programiranje-i-formalnu-verifikaciju}
-
-#### Dafny {#sec-dafny}
-
-Uputstvo za installaciju Dafny jezika se može naći unutar [Dafny repozitorijuma](https://github.com/dafny-lang/dafny/wiki/INSTALL).
+{{< include ./01_factorial/index.qmd >}}
+{{< include ./03_maximum/index.qmd >}}
