@@ -5,8 +5,8 @@ set -xe;
 sudo perf record -F 99 -a -g -- sleep 10
 
 sudo perf script \
-    | ./FlameGraph/stackcollapse-perf.pl \
-    | ./FlameGraph/flamegraph.pl \
+    | "${FLAMEGRAPH_DIR:-flamegraph}/stackcollapse-perf.pl" \
+    | "${FLAMEGRAPH_DIR:-flamegraph}/flamegraph.pl" \
     > example.svg
 
 echo "Generated example.svg"

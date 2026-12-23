@@ -2,9 +2,9 @@
 
 set -xe;
 
-gunzip -c ./FlameGraph/example-perf-stacks.txt.gz \
-    | ./FlameGraph/stackcollapse-perf.pl --all \
-    | ./FlameGraph/flamegraph.pl --color=java --hash \
+gunzip -c "${FLAMEGRAPH_DIR:-flamegraph}/example-perf-stacks.txt.gz" \
+    | "${FLAMEGRAPH_DIR:-flamegraph}/stackcollapse-perf.pl" --all \
+    | "${FLAMEGRAPH_DIR:-flamegraph}/flamegraph.pl" --color=java --hash \
     > example-java.svg
 
 echo "Generated example-java.svg"
