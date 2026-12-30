@@ -1,16 +1,47 @@
 #!/bin/sh
 set -e
 
+warning_count=0
+warning_lines=
+
+run_quarto() {
+  if output=$("$@" 2>&1); then
+    :
+  else
+    status=$?
+    printf '%s\n' "$output"
+    exit "$status"
+  fi
+
+  printf '%s\n' "$output"
+
+  matches=$(printf '%s\n' "$output" | grep -F '[WARNING]') || :
+  if [ -n "$matches" ]; then
+    count=$(printf '%s\n' "$matches" | wc -l | tr -d ' ')
+    warning_count=$((warning_count + count))
+    warning_lines="${warning_lines}${warning_lines:+
+}${matches}"
+  fi
+}
+
 echo "=== build: validation ==="
-quarto check >/dev/null
+run_quarto quarto check
 
 echo "=== build: render PDF ==="
-quarto render --to pdf --no-clean
+run_quarto quarto render --to pdf --no-clean
 echo "  ok (_book/Verifikacija-softvera---Vežbe.pdf)"
 
 echo "=== build: render HTML ==="
-quarto render --to html --no-clean
+run_quarto quarto render --to html --no-clean
 echo "  ok (_book/index.html)"
 
 echo "=== build complete ==="
 ls -lh _book/index.html _book/*.pdf
+
+if [ "$warning_count" -gt 0 ]; then
+  echo "=== Quarto warnings: $warning_count ==="
+  printf '%s\n' "$warning_lines"
+else
+  echo "=== Quarto warnings: 0 ==="
+fi
+
