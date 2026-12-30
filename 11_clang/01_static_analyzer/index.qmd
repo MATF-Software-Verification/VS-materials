@@ -105,7 +105,7 @@ Preporuke za korišćenje `scan-build` alata:
 
 - Koristiti *verbose* konfiguraciju prilikom debagovanje `scan-build` alata. Opcija `-v` tera `scan-build` da ispisuje dodatne informacije.
 
-- Ako projekat koristi `configure` skriptu generisanu od strane `autoconf` alata, pokrenuti uvek prvo `scan-build` za `configure` skript [^1], pa tek onda za regularnu komandu izgradnje projekta.
+- Ako projekat koristi `configure` skriptu generisanu od strane `autoconf` alata, pokrenuti uvek prvo `scan-build` za `configure` skript [^conf], pa tek onda za regularnu komandu izgradnje projekta.
 
 Ako želimo deo koda da isključimo iz analize, to možemo uraditi ograđivanjem koda na sledeći način:
 
@@ -144,4 +144,4 @@ $ ./analyze 01_struct_access.c core,security,alpha -v
 
 Direktorijum `examples_make` sadrži veći primer projekta. Primer koristi `make` sistem za izgradnju.
 
-[^1]: `configure` skripte obično generišu `make` datoteke u kojima su hardkodirane putanje do kompilatora, odnosno nisu navedene preko promenljivih okruženja, što znači da scan-build u tim situacijama ne može da ubaci \"lažni\" prevodilac u proces izgradnje projekta.
+[^conf]: `configure` skripte obično generišu `make` datoteke u kojima su hardkodirane putanje do kompilatora, odnosno nisu navedene preko promenljivih okruženja, što znači da scan-build u tim situacijama ne može da ubaci \"lažni\" prevodilac u proces izgradnje projekta.

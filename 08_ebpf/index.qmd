@@ -2,9 +2,9 @@
 
 eBPF je mehanizam u Linux kernelu koji omogućava bezbedno učitavanje i izvršavanje malih programa u kernelu radi praćenja mrežnih događaja, sistemskih poziva, funkcija kernela, tačaka praćenja (eng. tracepoints), perf događaja i slično. U ovom poglavlju eBPF posmatramo kao alat za nadgledanje sistema i profajliranje, a ne kao zaseban projekat za razvoj kernel ekstenzija.
 
-Za razliku od prethodnih laboratorijskih vežbi, primeri u ovom poglavlju predstavljeni su kao komandni obrasci i očekivani oblici izlaza. Ne oslanjaju se na lokalne skripte za izgradnju (build skripte), jer rad sa eBPF-om zavisi od verzije kernela, dostupnosti BTF [^1] informacija, konfiguracije sistema, distribucije i ograničenja kontejnerskog okruženja.
+Za razliku od prethodnih laboratorijskih vežbi, primeri u ovom poglavlju predstavljeni su kao komandni obrasci i očekivani oblici izlaza. Ne oslanjaju se na lokalne skripte za izgradnju (build skripte), jer rad sa eBPF-om zavisi od verzije kernela, dostupnosti BTF [^btf] informacija, konfiguracije sistema, distribucije i ograničenja kontejnerskog okruženja.
 
-[^1]: BTF je skraćenica za BPF Type Format. To je kompaktan format metapodataka koji opisuje tipove podataka i strukture koje koriste eBPF programi i Linux kernel. Na primer, može da opiše polja u strukturi kernela, njihova imena i raspored u memoriji.
+[^btf]: BTF je skraćenica za BPF Type Format. To je kompaktan format metapodataka koji opisuje tipove podataka i strukture koje koriste eBPF programi i Linux kernel. Na primer, može da opiše polja u strukturi kernela, njihova imena i raspored u memoriji.
 
 Za osnovne vežbe sa eBPF-om korisni su alati bpftrace i BCC, simboli za debagovanje i zaglavlja kernela koja odgovaraju trenutno pokrenutom kernelu. Nazivi paketa zavise od distribucije. Primer instalacije na sistemima Ubuntu/Debian:
 
