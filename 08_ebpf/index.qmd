@@ -1,4 +1,4 @@
-# Extended Berkeley Packet Filter (eBPF) {#sec-ebpf}
+# eBPF {#sec-ebpf}
 
 eBPF je mehanizam u Linux kernelu koji omogućava bezbedno učitavanje i izvršavanje malih programa u kernelu radi praćenja mrežnih događaja, sistemskih poziva, funkcija kernela, tačaka praćenja (eng. tracepoints), perf događaja i slično. U ovom poglavlju eBPF posmatramo kao alat za nadgledanje sistema i profajliranje, a ne kao zaseban projekat za razvoj kernel ekstenzija.
 
